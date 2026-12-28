@@ -56,6 +56,9 @@ Each command should print a version number. If one says "not recognized", restar
 
 ## Step 2: Extract the ZIP
 
+> **From GitHub (Code > Download ZIP):** the AI models are a second download. Get `models-and-reference.zip` from the *Releases* page, leave it in Downloads, and after opening PowerShell in the project folder (below) run
+> `Expand-Archive "$HOME\Downloads\models-and-reference.zip" . -Force`. Then `backend\model` contains five `.pt` files.
+
 1. Right-click the downloaded ZIP and choose **Extract All...**. Do not run the app from inside the ZIP.
 2. Extract it to a simple location, for example `C:\Projects\`.
 3. Open the extracted folder. Sometimes the ZIP contains a folder inside another folder. Keep opening folders until you see `backend`, `frontend`, `database` and `README.md` together. **This is the project folder.**
@@ -205,7 +208,7 @@ Open http://127.0.0.1:8000/api/health. You should see:
 ```
 
 - `"database":"ok"` means the backend is connected to MySQL.
-- `"model":"ready"` means the five AI models and the reference images were found and checked. If it says `not_verified`, a file in `backend\model` or `backend\reference` is missing or changed; extract the ZIP again.
+- `"model":"ready"` means the five AI models and the reference images were found and checked. If it says `not_verified`, a file in `backend\model` or `backend\reference` is missing or changed; extract the ZIP again (from GitHub: repeat the `Expand-Archive` command of Step 2).
 
 ![Health check result](docs/screenshots/v3/16-api-health.png)
 
