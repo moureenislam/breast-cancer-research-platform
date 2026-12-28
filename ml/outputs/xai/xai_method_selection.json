@@ -1,0 +1,25 @@
+{
+  "split": "val",
+  "model": "efficientnet_b0",
+  "rule": "highest pointing game, then energy inside the lesion",
+  "classes": [
+    "normal",
+    "benign",
+    "malignant"
+  ],
+  "scores": {
+    "gradcam": {
+      "n": 95,
+      "pointing_game": 0.7684210526315789,
+      "energy_inside": 0.29323404045855184,
+      "iou": 0.3095985219463003
+    },
+    "gradcam++": {
+      "n": 95,
+      "pointing_game": 0.7894736842105263,
+      "energy_inside": 0.30514220013038107,
+      "iou": 0.3304145130418383
+    }
+  },
+  "selected_method": "gradcam++"
+}

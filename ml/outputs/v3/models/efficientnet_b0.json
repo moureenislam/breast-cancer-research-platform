@@ -1,0 +1,8 @@
+{
+  "arch": "efficientnet_b0",
+  "size": 224,
+  "epochs": 30,
+  "images": 630,
+  "seed": 42,
+  "minutes": 1.6
+}

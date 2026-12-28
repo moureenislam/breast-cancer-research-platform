@@ -1,0 +1,92 @@
+{
+  "source": "Kaggle: aryashah2k/breast-ultrasound-images-dataset (Dataset_BUSI_with_GT)",
+  "images": 780,
+  "mask_files": 798,
+  "images_with_multiple_masks": 17,
+  "class_counts": {
+    "normal": 133,
+    "benign": 437,
+    "malignant": 210
+  },
+  "split_counts": {
+    "train": {
+      "normal": 92,
+      "benign": 298,
+      "malignant": 143
+    },
+    "val": {
+      "normal": 20,
+      "benign": 64,
+      "malignant": 31
+    },
+    "test": {
+      "normal": 19,
+      "benign": 65,
+      "malignant": 30
+    },
+    "excluded": {
+      "normal": 2,
+      "benign": 10,
+      "malignant": 6
+    }
+  },
+  "usable_images": 762,
+  "image_size": {
+    "width_min": 190,
+    "width_median": 564.0,
+    "width_max": 1048,
+    "height_min": 310,
+    "height_median": 474.0,
+    "height_max": 719
+  },
+  "modes": {
+    "RGB": 780
+  },
+  "chroma": {
+    "median": 0.0,
+    "p99": 0.3202800000000098,
+    "max": 1.085
+  },
+  "exact_duplicate_sets": 1,
+  "near_duplicate_pairs": 191,
+  "duplicate_groups": 134,
+  "images_in_duplicate_groups": 296,
+  "cross_label_duplicate_groups": [
+    [
+      "normal/normal (1).png",
+      "benign/benign (269).png"
+    ],
+    [
+      "normal/normal (34).png",
+      "benign/benign (437).png"
+    ],
+    [
+      "benign/benign (131).png",
+      "benign/benign (42).png",
+      "malignant/malignant (51).png"
+    ],
+    [
+      "benign/benign (164).png",
+      "benign/benign (85).png",
+      "malignant/malignant (52).png"
+    ],
+    [
+      "benign/benign (333).png",
+      "malignant/malignant (77).png"
+    ],
+    [
+      "benign/benign (399).png",
+      "malignant/malignant (93).png"
+    ],
+    [
+      "benign/benign (406).png",
+      "malignant/malignant (94).png"
+    ],
+    [
+      "benign/benign (433).png",
+      "malignant/malignant (145).png"
+    ]
+  ],
+  "split_seed": 42,
+  "near_duplicate_threshold_bits": 4
+}

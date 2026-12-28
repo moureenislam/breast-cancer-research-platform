@@ -1,0 +1,107 @@
+Deep learning can recognise patterns in medical images that are hard to describe in words. In breast ultrasound this ability is attractive, because the examination is cheap, uses no radiation and is widely available, while its interpretation depends strongly on the experience of the reader. This thesis combines three things that are often studied separately: classification of breast ultrasound images with deep learning, explanation of each result, and a web platform that makes both usable together with patient records. This chapter gives the background, the motivation, the problem, the objectives, a short overview of the method, the scope, and the significance of the work.
+
+\section{Background}
+Breast cancer is the most commonly diagnosed cancer in women worldwide \cite{ref1}. It begins when cells of the breast grow without control and form a tumour. A benign tumour does not spread. A malignant tumour can invade the surrounding tissue and reach other organs. How early a malignant tumour is found strongly influences how well it can be treated.
+
+Ultrasound is one of the main ways of examining the breast. It uses sound waves instead of X-rays, it works well in dense breast tissue, where a mammogram is hard to read, and it can tell a solid mass from a cyst filled with fluid. Its weakness is that the image is noisy and that the reading depends on the operator. In places with few specialists this leads to delays and to differences between readers.
+
+Convolutional neural networks and, more recently, vision transformers have given good results in breast image classification. Networks such as ResNet \cite{resnet}, DenseNet \cite{densenet}, EfficientNet \cite{efficientnet} and the Swin Transformer \cite{swin} are first trained on millions of ordinary photographs and then adapted to a small medical dataset. Many studies report very high accuracy in this way.
+
+High accuracy alone is not enough. A deep network gives an answer but not a reason, and a physician cannot check an answer without a reason. Explainable artificial intelligence (XAI) addresses this problem. For image models, Grad-CAM \cite{gradcam} and Grad-CAM++ \cite{gradcampp} are widely used: they colour the areas of the image that influenced the decision most. A heatmap of this kind is computed after the decision and only approximates what the network did. A second route is to build the network in such a way that its score is already made of understandable parts. This thesis uses both.
+
+The last gap is access. A model in a research notebook helps nobody. It becomes useful when a person can upload an image, see the result with its uncertainty and its explanation, and find it again later in the record of the patient.
+
+\section{Rationale of the Study (Motivation)}
+The first motive is trust. Reviews of XAI in breast cancer show that most studies produce an explanation but do not test whether it is right or useful \cite{ref17,ref20}. We therefore measure our explanations instead of only showing them.
+
+The second motive is honest uncertainty. A classifier always gives an answer, even when it has no good reason for one. In cancer detection, a wrong ``benign'' is far more harmful than an open ``I do not know''. A supporting system should be able to say that a result is inconclusive, and it should never hide the fact that one of its models saw signs of malignancy.
+
+The third motive is that most projects solve one part only. Studies about classification rarely include an interface, and studies about interfaces rarely explain the results. We found few systems that join classification, explanation, patient records, follow-up over time and reporting in one workflow.
+
+The fourth motive is reliable evaluation. The public breast ultrasound dataset used by many studies contains a large number of duplicate pictures \cite{busiletter}. If copies of one picture lie in both the training and the test data, the measured accuracy is too high. We wanted results that take this into account.
+
+\section{Problem Statement}
+Deep learning models classify breast ultrasound images well under laboratory conditions, but they give no reason, they do not say when they are unsure, and they are seldom available in a form that supports the work with patients. The problem addressed in this thesis is to design, build and evaluate a system that classifies breast ultrasound images as normal, benign or malignant, explains every result, states clearly when a result is not reliable, and provides all of this in a web platform with patient records.
+
+The problem leads to these questions:
+\begin{enumerate}[leftmargin=2em]
+\item How well do pretrained convolutional networks and a transformer classify breast ultrasound images when duplicate pictures are kept out of the evaluation?
+\item Can a network be built whose class score is an exact sum of understandable parts of the image, and does this cost accuracy?
+\item Does a weighted vote of several models give better results than each model alone?
+\item How should a combined result be shown so that a possible malignant finding is never hidden?
+\item Do the heatmaps mark the lesion, and do the marked areas really influence the result?
+\item How can results, explanations, earlier scans and expert opinions be managed together in a web platform?
+\end{enumerate}
+
+\section{Objectives}
+The main aim is to design, implement and evaluate an explainable deep learning system for breast ultrasound image classification with a web visualization platform. The specific objectives are:
+\begin{itemize}[leftmargin=2em]
+\item to prepare a public breast ultrasound dataset, including the search for duplicate pictures and a split without overlap;
+\item to train and compare EfficientNet-B0, ResNet50, DenseNet121 and the transformer Swin-T by accuracy, precision, recall, specificity, F1-score, ROC-AUC and confusion matrix;
+\item to design and train our own model, LesionEvidenceNet, which outlines the lesion and adds up separate pieces of evidence;
+\item to combine all models in a vote in which better models have more weight, and to define a rule for malignant, possible malignant and inconclusive results;
+\item to integrate Grad-CAM and Grad-CAM++ heatmaps and to measure their quality;
+\item to build a web platform with patient records, upload of several images, comparison of an earlier scan with a new one, expert review, reports and a question box that explains a result in plain language;
+\item to discuss the use of such a system where specialists are scarce, as in many parts of Bangladesh.
+\end{itemize}
+
+\section{Methodology in Brief}
+Figure~\ref{fig:pipeline} shows the steps of the work. We used the public Breast Ultrasound Images dataset (BUSI) \cite{busi}, which contains 780 images of three classes together with outlines of the lesions drawn by experts. We removed images with contradictory labels, kept copies of a picture together, and separated a fixed test set. All decisions, such as the image size, the vote weights and the heatmap method, were made by five-fold cross-validation on the development images. The test images were scored after these decisions were fixed. The final models were exported to the web platform, which checks by file fingerprint that it runs exactly the models that were evaluated.
+
+\begin{figure}[H]\centering
+\input{figures/pipeline.tex}
+\caption{Steps of the research, from the dataset to the tested web platform.}
+\label{fig:pipeline}\end{figure}
+
+\section{Proposed System Design}
+The system has three layers. The \emph{presentation layer} is a web application in the browser. The \emph{application layer} is a server that manages accounts and patient records, runs the five models, creates explanations and reports, and answers questions about a result. The \emph{data layer} is a relational database together with private file storage for images. The user works only with the browser. The complete design, with the architecture, use case and database diagrams, is described in Chapter~\ref{ch:method}.
+
+\section{Scope and Challenges}
+The work covers:
+\begin{itemize}[leftmargin=2em]
+\item classification of single B-mode breast ultrasound images as normal, benign or malignant;
+\item four pretrained models, one model of our own, and their weighted vote;
+\item heatmaps, additive evidence, lesion outlines and comparison with similar reference images;
+\item a web platform for research use with patient records, history, comparison, review and reports.
+\end{itemize}
+The work does not cover:
+\begin{itemize}[leftmargin=2em]
+\item medical diagnosis: the system does not replace a physician and its output must be confirmed by an expert;
+\item other imaging methods, video or three-dimensional ultrasound;
+\item clinical trials or use in a hospital;
+\item a connection to hospital information systems.
+\end{itemize}
+
+The main challenges were the small size of the public dataset, the unequal number of images per class, duplicate pictures, and texts and measuring marks that are drawn into some images. Small datasets invite overfitting, which we countered with pretrained weights, augmentation, regularisation and cross-validation. Heatmaps are coarse and can be misread, so they are accompanied by a measured test and a clear warning. Medical data also requires protection, so the platform works with patient codes, private storage and access control.
+
+\section{Feasibility Study and Significance}
+In 2022 there were about 2.3 million new cases of breast cancer in women and about 670,000 deaths worldwide \cite{ref1,ref3}. If present trends continue, about 3.2 million new cases and 1.1 million deaths per year are expected by 2050 \cite{ref3}. Figure~\ref{fig:global-burden} shows this development.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{images/global_burden.png}
+\caption{Global burden of female breast cancer in 2022 and the projection for 2050 \cite{ref1,ref3}.}
+\label{fig:global-burden}\end{figure}
+
+Early detection matters. The five-year relative survival is about 99\% when the disease is found at a localised stage, about 86\% when it has reached nearby areas, and about 30\% when it has spread to distant organs \cite{ref2} (Figure~\ref{fig:survival-stage}).
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.88\textwidth]{images/survival_stage.png}
+\caption{Five-year relative survival by stage at diagnosis \cite{ref2}.}
+\label{fig:survival-stage}\end{figure}
+
+In Bangladesh the estimated incidence is about 22 to 25 per 100,000 women \cite{ref4,ref5}. Many patients are diagnosed late: about 90\% at stage III or IV according to \cite{ref5}. Knowledge about risk factors and early signs is limited \cite{ref6}, and screening programmes and specialists are scarce outside the large cities. Ultrasound is affordable and does not need a special room. A supporting tool that runs on an ordinary computer and explains its results could therefore be useful in such an environment, if it is validated clinically first.
+
+The project was technically feasible. The dataset is public, the software is open source, the training fits on one consumer graphics card, and the finished system analyses an image on an ordinary processor within seconds.
+
+\section{Contributions}
+The contributions of this thesis are:
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{LesionEvidenceNet}, a network that outlines the lesion and whose class score is the exact sum of contributions from the whole image, the presence of a lesion, the inside of the lesion and the tissue around it;
+\item a \textbf{weighted vote} of three convolutional networks, one transformer and our own model, with weights obtained by cross-validation;
+\item a \textbf{result rule} with a separate status for possible malignant findings, applied in the same way on every page and in every report;
+\item an evaluation that \textbf{removes duplicates across the split}, checked against a published list of duplicates, and that measures the explanations as well as the accuracy;
+\item a complete \textbf{web platform} that connects all of this with patient records, follow-up, expert review, reports and a locally running language model for questions.
+\end{enumerate}
+
+\section{Thesis Workflow and Organisation}
+The work followed the stages P1 (proposal), P2 (progress) and P3 (defence), as shown in Figure~\ref{fig:timeline} in Chapter~\ref{ch:requirements}. Chapter~\ref{ch:literature} reviews the literature. Chapter~\ref{ch:requirements} describes requirements, impacts and constraints. Chapter~\ref{ch:method} explains the data, the models, the explanations and the platform. Chapter~\ref{ch:results} presents and discusses the results. Chapter~\ref{ch:conclusion} concludes the thesis.

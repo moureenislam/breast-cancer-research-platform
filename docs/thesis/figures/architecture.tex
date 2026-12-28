@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex, b/.style={draw=black!55, fill=white, rounded corners=2pt, text width=33mm, align=center, font=\footnotesize, inner sep=4pt, minimum height=11mm},
+  l/.style={draw=black!40, rounded corners=4pt, inner sep=7pt}, t/.style={font=\small\bfseries, anchor=north west}]
+\node[b] (user) at (0,0) {Researcher or administrator};
+\node[b, text width=70mm] (web) at (6.4,0) {Browser application (React, Vite)\\dashboard, upload, result, comparison, review};
+\node[b, text width=110mm] (api) at (4.6,-2.7) {REST interface (FastAPI): sign-in, patient records, access control, audit log};
+\node[b] (ai) at (0,-4.7) {Analysis\\five models (PyTorch), weighted vote, result rule};
+\node[b] (xai) at (4.6,-4.7) {Explanation\\heatmaps, evidence, outline, references};
+\node[b] (rep) at (9.2,-4.7) {Reports (PDF), comparison, export};
+\node[b] (con) at (0,-6.6) {Model contract\\SHA-256 of all model files};
+\node[b, text width=79mm] (llm) at (6.9,-6.6) {Question box: search in project notes and a local language model (Ollama)};
+\node[b, text width=50mm] (db) at (1.2,-9.1) {MySQL database\\users, patients, studies, results, reports};
+\node[b, text width=50mm] (fs) at (8,-9.1) {Private file storage\\images, heatmaps, reports};
+\draw[<->] (user) -- (web); \draw[<->] (web) -- node[right, font=\scriptsize] {HTTP/JSON with access token} (web |- api.north);
+\draw[<->] (ai.north |- api.south) -- (ai); \draw[<->] (api) -- (xai); \draw[<->] (rep.north |- api.south) -- (rep);
+\draw[->] (ai) -- (xai); \draw[->] (con) -- (ai);
+\begin{scope}[on background layer]
+\node[l, fill=blue!5, fit=(user)(web)] (p) {}; \node[l, fill=teal!7, fit=(api)(ai)(rep)(con)(llm)] (a) {}; \node[l, fill=orange!8, fit=(db)(fs), minimum width=0] (d) {};
+\end{scope}
+\draw[<->] (a.south -| db) -- (db.north); \draw[<->] (a.south -| fs) -- (fs.north);
+\node[font=\scriptsize\bfseries, anchor=south west] at (p.north west) {Presentation layer};
+\node[font=\scriptsize\bfseries, anchor=south west] at (a.north west) {Application layer};
+\node[font=\scriptsize\bfseries, anchor=north west] at (d.south west) {Data layer};
+\end{tikzpicture}

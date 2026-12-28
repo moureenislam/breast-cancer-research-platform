@@ -1,0 +1,160 @@
+This chapter reports how well the models classify, what the user sees under the result rule, and how good the explanations are. All numbers are inserted from the result files of the evaluation program.
+
+\section{Performance Evaluation}
+\subsection{Models and Weighted Vote}
+Table~\ref{tab:models} shows each model and the weighted vote. In cross-validation the transformer Swin-T was the best single model (accuracy \res{cv.swin.acc}), closely followed by our LesionEvidenceNet (\res{cv.own.acc}). On the test images the vote reached \res{test.acc} (\res{test.right} of 114 images), with precision \res{test.prec}, recall \res{test.rec}, F1-score \res{test.f1} and ROC-AUC \res{test.auc}.
+
+\begin{table}[H]\centering
+\caption{Results of the five models and the weighted vote. Precision, recall, F1 and ROC-AUC are averaged over the classes; Mal.\ is the share of malignant images that were found.}\label{tab:models}
+\resizebox{\textwidth}{!}{\input{tables/models.tex}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.86\textwidth]{images/models_v3.png}
+\caption{Accuracy, F1-score and ROC-AUC on the test images.}\label{fig:models}
+\end{figure}
+
+The order of the models differs between cross-validation and test set. ResNet50 was the best single model on the test images but not in cross-validation. With 114 images one picture changes the accuracy by almost one percentage point, so small differences in Table~\ref{tab:models} have no meaning.
+
+\subsection{Results for Each Class}
+\begin{table}[H]\centering\small
+\caption{Weighted vote on the test images for each class.}\label{tab:classes}
+\input{tables/classes.tex}
+\end{table}
+
+Table~\ref{tab:classes} and Figure~\ref{fig:confusion} show the classes. The precision for malignant is the lowest value: eight benign or normal images were voted malignant. In the other direction, three of 30 malignant images were voted benign. For malignant against the rest the sensitivity is \res{test.mal} and the specificity is \res{test.spec}.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.56\textwidth]{images/confusion_matrix_v3.png}
+\caption{Confusion matrix of the weighted vote on the test images.}\label{fig:confusion}
+\end{figure}
+
+\subsection{What the User Sees}
+The user does not see the vote alone but the status of the result rule (Table~\ref{tab:rule-result}, Figure~\ref{fig:rule-result}). On the test images \res{rule.test.malshown} malignant images were shown as malignant and \res{rule.test.malposs} as possible malignant. The other \res{rule.test.hidden} were shown as benign, because no model voted for malignant. In cross-validation this happened for \res{rule.cv.hidden} of \res{rule.cv.maln} malignant images. \textbf{A benign result of the system therefore does not exclude cancer.}
+
+\begin{table}[H]\centering
+\caption{Number of images for each status; mal.\ = malignant images, other = benign and normal images.}\label{tab:rule-result}
+\resizebox{\textwidth}{!}{\input{tables/rule.tex}}
+\end{table}
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.95\textwidth]{images/result_rule.png}
+\caption{Status shown for malignant and for other images.}\label{fig:rule-result}
+\end{figure}
+
+The system gave a clear answer for \res{rule.test.decided} of the test images, and \res{rule.test.right} of these answers were right. The price of the careful rule is that \res{rule.test.alarm} of \res{rule.test.othern} images without cancer (\res{rule.test.alarmshare}) carried the status possible malignant.
+
+\section{Analysis of Design Solutions}
+\subsection{Image Size}
+Table~\ref{tab:sizes} compares the two image sizes in cross-validation. The weighted vote was slightly better with \res{size} pixels, so this size was used for the final models. The difference is small, and some models preferred the larger size.
+
+\begin{table}[H]\centering\small
+\caption{Cross-validation with two image sizes.}\label{tab:sizes}
+\input{tables/sizes.tex}
+\end{table}
+
+\subsection{Contribution of the New Parts}
+\begin{table}[H]\centering\small
+\caption{Combinations of models and the comparison of our model with its backbone (cross-validation).}\label{tab:ablation}
+\input{tables/ablation.tex}
+\end{table}
+
+Table~\ref{tab:ablation} shows three things.
+\begin{itemize}[leftmargin=1.6em]
+\item Adding the transformer to the three convolutional networks raised the accuracy from \res{cv.three.acc} to \res{cv.four.acc}. Adding LesionEvidenceNet as fifth model gave the highest ROC-AUC (\res{cv.vote.auc}) but not a higher accuracy (\res{cv.vote.acc}).
+\item Weighted and equal votes performed almost the same. The models are similarly good, so their weights are close to each other. The weights matter only when the votes are nearly balanced.
+\item LesionEvidenceNet was not worse than its backbone ConvNeXt-Tiny alone (\res{cv.own.acc} against \res{cv.backbone.acc}). It corrected \res{cv.backbone.fixes} errors and made \res{cv.backbone.breaks} new ones, which is not a significant difference ($\res{cv.backbone.p}$). The additive explanation and the outline therefore came \emph{without a measurable loss} of accuracy, but we cannot claim a gain.
+\end{itemize}
+
+\subsection{Strictness of the Result Rule}
+\begin{table}[H]\centering
+\caption{Versions of the rule in cross-validation. Missed = malignant images shown as benign or normal (of \res{rule.cv.maln}). False warning and false mal.\ = other images shown as possible malignant or malignant (of \res{rule.cv.othern}).}\label{tab:options}
+\resizebox{\textwidth}{!}{\input{tables/options.tex}}
+\end{table}
+
+Table~\ref{tab:options} shows the choice between missed cancers and false warnings. With the limit of 70\% a warning after a single malignant vote missed \res{rule.cv.hidden} malignant images; requiring two votes would reduce the false warnings to \res{two.alarm} but miss \res{two.hidden}. We kept the strictest version, because a missed cancer is the more serious error. The limit of 70\% gives a clear answer more often than 80\% and shows fewer false malignant results than 60\%.
+
+\section{Final Design Adjustments}
+Several parts were changed because of measurements or tests:
+\begin{itemize}[leftmargin=1.6em]
+\item Eighteen lookalike images were removed from training after the second duplicate check, and the published list confirmed that no pair crosses the split any more.
+\item The heatmap method was chosen for each model (Table~\ref{tab:heatmaps}). Grad-CAM++ was better for the convolutional networks, Grad-CAM for Swin-T and LesionEvidenceNet.
+\item The interface says that the outline can appear where there is no lesion, because this happened in cross-validation for \res{dice.cv.falseout} of \res{dice.cv.normal} normal images.
+\item A review of the pages showed that a repeated analysis lost the opinion of the expert. The opinion now stays with the image.
+\end{itemize}
+
+\section{Statistical Analysis}
+\begin{table}[H]\centering\small
+\caption{Test results with 95\% confidence intervals.}\label{tab:ci}
+\begin{tabular}{lcc}
+\toprule
+Measure & Value & 95\% interval \\
+\midrule
+Accuracy & \res{test.acc} & \res{ci.acc} \\
+Macro F1-score & \res{test.f1} & \res{ci.f1} \\
+Macro ROC-AUC & \res{test.auc} & \res{ci.auc} \\
+Malignant sensitivity & \res{test.mal} & \res{ci.mal} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The intervals in Table~\ref{tab:ci} are wide because the test set is small. If copies of one lesion are counted as one image, \res{lesion.n} lesions remain. The accuracy is then \res{lesion.acc} and the malignant sensitivity \res{lesion.mal}, so the copies inside the test set did not make the result better than it is. The mean gap between the chance and the real accuracy (expected calibration error) was \res{test.ece}.
+
+\textbf{Agreement of the models.} Table~\ref{tab:agreement} shows that agreement is a useful sign of reliability. When all five models agreed, \res{agree.5.acc} of the results were right. When only three agreed, fewer than half were right.
+
+\begin{table}[H]\centering\small
+\caption{Agreement of the models and correctness on the test images.}\label{tab:agreement}
+\input{tables/agreement.tex}
+\end{table}
+
+\section{Comparisons and Relationships}
+\subsection{Comparison with the Previous Version}
+The previous version used three models with equal votes. On the same test images it reached \res{old.acc}, the new version \res{test.acc}. The new version corrected \res{old.fixed} images and got \res{old.broken} wrong that were right before ($\res{old.p}$, exact McNemar test). The malignant sensitivity of the vote stayed at \res{test.mal}. The comparison is not completely fair to either side: the previous version had seen lookalikes of some test images in training, and the new version was trained on more images and with a longer recipe. The three convolutional networks also improved, so a large part of the gain probably comes from the better training and not from the new models.
+
+\subsection{Comparison with Published Results}
+Published results on BUSI are often higher, for example 94.27\% for a combination of ViT and DeiT \cite{vitens} or 99.1\% with feature fusion \cite{ref11}. They are not directly comparable. The splits differ, and many studies do not say how they treated the duplicate pictures described in \cite{busiletter}. We kept copies apart and accepted a lower but more honest number.
+
+\subsection{Quality of the Explanations}
+\begin{table}[H]\centering\small
+\caption{Heatmap method selected for each model and its quality on lesion images in cross-validation.}\label{tab:heatmaps}
+\input{tables/heatmaps.tex}
+\end{table}
+
+\textbf{Location.} On the \res{loc.n} test images with a lesion, the highest point of the combined heatmap was in the lesion in \res{point.vote} of the images. A map that always marks the centre reached \res{point.center}. The overlap with the expert outline was \res{iou.vote} against \res{iou.center}. The heatmaps find the place of the lesion but not its border.
+
+\textbf{Blur test.} Blurring the marked area lowered the chance of the result by \res{blur.drop} percentage points on average, blurring the same shape elsewhere by \res{blur.other} points. The 95\% interval of the difference is \res{blur.lo} to \res{blur.hi} points. The marked area mattered more in \res{blur.more} of the images. On average, the models do rely on the area that the heatmap shows.
+
+\textbf{Outline of the lesion.} The outline of LesionEvidenceNet had a mean Dice coefficient of \res{dice.test} on the test images (median \res{dice.test.median}). It missed the lesion in \res{dice.test.missed} of \res{dice.test.n} images and drew a false outline in \res{dice.test.falseout} of \res{dice.test.normal} normal images.
+
+\textbf{Reference images.} For \res{ref.nearest} of the test images the most similar of the \res{ref.n} reference images had the correct class. Of the five most similar ones \res{ref.top5} did, against \res{ref.luck} expected by chance.
+
+\textbf{Unfamiliar images.} The warning appeared for all \res{fam.oddn} test pictures that were not ultrasound and for \res{fam.flagged} of the 114 test images. It was not tested with ultrasound of other organs.
+
+\begin{figure}[H]\centering
+\includegraphics[width=0.72\textwidth]{images/examples_v3.png}
+\caption{Examples from the test images with the expert outline (yellow), the heatmap and the outline by LesionEvidenceNet (blue).}\label{fig:examples}
+\end{figure}
+
+\subsection{Tests of the Platform}
+The web server gives the same votes and chances as the evaluation program; an automated test checks this. All 62 server tests and all 31 browser checks passed. The five models with their heatmaps need about \res{ms} seconds for one image on a desktop processor (Intel Core i7-14700). A complete request, with the blur test and storage, took about 0.7 seconds.
+
+\section{Discussions}
+\textbf{Answers to the research questions.}
+\begin{enumerate}[leftmargin=2em]
+\item With copies kept apart, single models reached \res{cv.eff.acc} to \res{cv.swin.acc} in cross-validation, and the transformer was the best of them.
+\item A class score can be an exact sum of understandable parts without a measurable loss of accuracy.
+\item The vote was better than most single models but not better than the best one. Its benefit is a more stable ranking (highest ROC-AUC in cross-validation) and the agreement, which shows how reliable a result is.
+\item The result rule warned about \res{rule.cv.warned} of the malignant images in cross-validation and \res{rule.test.warned} in the test, at the price of false warnings.
+\item The heatmaps point to the lesion far more often than a fixed map does, and the marked areas influence the result.
+\item Results, explanations, comparisons and reviews can be managed in one web platform on an ordinary computer.
+\end{enumerate}
+
+\textbf{Limitations.}
+\begin{itemize}[leftmargin=1.6em]
+\item All images come from one public dataset and one hospital. We have no external data and no opinion of a physician on the results.
+\item The test set is small, and we had already scored it for two earlier versions.
+\item BUSI has no patient numbers. Different views of one patient may still be on both sides of the split.
+\item When all models make the same mistake, the rule cannot warn.
+\item Some images contain measuring marks or text that a model could learn. Seventy images of the dataset show the axilla instead of the breast \cite{busiletter}; \res{axilla} of them are in our test set.
+\item The answers of the language model were tried with a small set of difficult questions only. It can make mistakes.
+\end{itemize}

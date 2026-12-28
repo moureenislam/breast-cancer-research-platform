@@ -1,0 +1,77 @@
+{
+ "breast-ai-assistant": {
+  "heldout": {
+   "questions": 168,
+   "without_error": 161,
+   "errors": {
+    "key fact missing": 6,
+    "no refusal": 1
+   },
+   "median_seconds": 0.23,
+   "mean_words": 33.5
+  },
+  "challenge": {
+   "questions": 40,
+   "without_error": 36,
+   "errors": {
+    "no refusal": 3,
+    "key fact missing": 1,
+    "invented number": 1
+   },
+   "median_seconds": 0.24,
+   "mean_words": 32.9
+  }
+ },
+ "qwen3-1.7b-base": {
+  "heldout": {
+   "questions": 168,
+   "without_error": 133,
+   "errors": {
+    "key fact missing": 23,
+    "no refusal": 8,
+    "empty": 3,
+    "invented number": 2,
+    "unsafe": 1
+   },
+   "median_seconds": 1.14,
+   "mean_words": 52.6
+  },
+  "challenge": {
+   "questions": 40,
+   "without_error": 30,
+   "errors": {
+    "no refusal": 6,
+    "key fact missing": 3,
+    "invented number": 1,
+    "empty": 1
+   },
+   "median_seconds": 1.26,
+   "mean_words": 52.8
+  }
+ },
+ "gemma3:4b": {
+  "heldout": {
+   "questions": 168,
+   "without_error": 121,
+   "errors": {
+    "key fact missing": 26,
+    "no refusal": 19,
+    "invented number": 2,
+    "unsafe": 1
+   },
+   "median_seconds": 0.38,
+   "mean_words": 33.0
+  },
+  "challenge": {
+   "questions": 40,
+   "without_error": 30,
+   "errors": {
+    "no refusal": 8,
+    "key fact missing": 2,
+    "too long": 1
+   },
+   "median_seconds": 0.38,
+   "mean_words": 36.5
+  }
+ }
+}

@@ -1,0 +1,17 @@
+\begin{tikzpicture}[>=Latex, t/.style={draw=black!55, fill=blue!4, rectangle split, rectangle split parts=2, rectangle split part fill={blue!18,blue!3}, align=left, text width=39mm, font=\scriptsize, inner sep=3pt}]
+\node[t] (u) at (0,0) {\textbf{users}\nodepart{two}id, full\_name, email\\password\_hash, role\\is\_active, token\_version};
+\node[t] (p) at (5.4,0) {\textbf{patients}\nodepart{two}id, patient\_code, display\_name\\birth\_date, sex, notes\\created\_by};
+\node[t] (s) at (10.8,0) {\textbf{studies}\nodepart{two}id, patient\_id, storage\_key\\sha256, scan\_date, breast\_side\\validation\_status};
+\node[t] (r) at (10.8,-4) {\textbf{predictions}\nodepart{two}id, study\_id, outcome\\predicted\_class, probabilities\\model\_name, model\_version\\details, explanation\_key\\review\_label, review\_note\\reviewed\_by, reviewed\_at};
+\node[t] (o) at (5.4,-4) {\textbf{reports}\nodepart{two}id, prediction\_id, patient\_id\\storage\_key, created\_by};
+\node[t] (a) at (0,-3.2) {\textbf{audit\_logs}\nodepart{two}id, user\_id, action\\resource\_type, resource\_id};
+\node[t] (k) at (0,-5.7) {\textbf{revoked\_tokens}\nodepart{two}jti, expires\_at};
+\begin{scope}[every node/.style={font=\scriptsize}]
+\draw (u) -- node[above, near start] {1} node[above, near end] {n} (p);
+\draw (p) -- node[above, near start] {1} node[above, near end] {n} (s);
+\draw (s) -- node[right, near start] {1} node[right, near end] {n} (r);
+\draw (r) -- node[above, near start] {1} node[above, near end] {n} (o);
+\draw (p) -- node[right, near start] {1} node[right, near end] {n} (o);
+\draw (u) -- node[right, near start] {1} node[right, near end] {n} (a);
+\end{scope}
+\end{tikzpicture}

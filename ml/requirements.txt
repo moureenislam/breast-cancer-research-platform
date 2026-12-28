@@ -1,0 +1,7 @@
+# Extra packages for the ML scripts (install after backend/requirements-dev.txt)
+torch>=2.4
+torchvision>=0.19
+numpy>=1.26
+pillow>=13,<14
+scikit-learn>=1.5
+matplotlib>=3.9

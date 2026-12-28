@@ -1,0 +1,162 @@
+This chapter describes the data, the models, the combined decision, the explanations and the web platform. All decisions in this chapter were made without the test images.
+
+\section{Design Overview}
+Figure~\ref{fig:architecture} shows the three layers of the system. The browser application sends each request with an access token to the server. The server checks the token and the ownership of the record, runs the requested step and stores the result. Images, heatmaps and reports are kept in a private folder and are only delivered to users who may see the patient.
+
+\begin{figure}[H]\centering
+\resizebox{0.98\textwidth}{!}{\input{figures/architecture.tex}}
+\caption{Architecture of the system.}
+\label{fig:architecture}\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{0.9\textwidth}{!}{\input{figures/usecase.tex}}
+\caption{Use cases of the two roles.}
+\label{fig:usecase}\end{figure}
+
+\section{Data}
+\subsection{Dataset}
+We used the Breast Ultrasound Images dataset (BUSI) \cite{busi}. The images were collected at a hospital in Cairo in 2018 from 600 women. The dataset has 780 images: 437 benign, 210 malignant and 133 normal. Each image has one or more masks in which experts marked the lesion. For normal images the masks are empty.
+
+\subsection{Data Cleaning}
+\textbf{Exact and near duplicates.} A perceptual fingerprint and the file hash were used to group copies of a picture. A group always stays in one part of the split. Eighteen images were excluded because copies of the same picture had different labels, so 762 images remained.
+
+\textbf{Split.} The images were divided once into 533 training, 115 validation and 114 test images with a similar share of each class. This split was made for the first version of the project and has not been changed since.
+
+\textbf{Second check.} For the final version we compared every test image with every development image by the correlation of small versions of the pictures, also after mirroring. Some test images clearly showed the same lesion as a training image, which the first check had not found. We did not touch the test set. Instead we removed 18 development images that resembled a test image, which left \textbf{630 development images} (355 benign, 164 malignant, 111 normal).
+
+\textbf{Third check.} Paw\l{}owska et al.\ \cite{busiletter} published a list of 237 pairs of BUSI images that show the same picture or lesion. In the original split, 14 of these pairs crossed the border between development and test data and affected 7 test images. After our removal, none is left. The list also shows that the 114 test images contain only 91 different lesions, which we consider in the confidence intervals (Section~\ref{sec:metrics}).
+
+\subsection{Data Transformation}
+Each image is converted to grey, resized to a square of \imgsize{} pixels, copied into three channels and normalised with the mean and standard deviation of ImageNet. The website uses the same steps. During training the images are changed at random: rotation up to 15 degrees, zoom between 0.8 and 1.1, change of the side ratio by up to 10\%, shift by up to 5\% of the image, horizontal mirroring, brightness, contrast, gamma, and noise that resembles ultrasound speckle. The mask of the lesion moves together with the image.
+
+\section{Models}
+\subsection{Pretrained Models}
+Four networks were adapted by transfer learning: EfficientNet-B0 \cite{efficientnet}, ResNet50 \cite{resnet} and DenseNet121 \cite{densenet} as convolutional networks, and Swin-T \cite{swin} as a transformer. In each network the last layer was replaced by dropout and a new layer with three outputs. All layers were trained, the pretrained ones with a small learning rate.
+
+\subsection{LesionEvidenceNet, Our Own Model}
+A physician first finds the lesion, then judges the lesion itself and the tissue around it. LesionEvidenceNet follows this order (Figure~\ref{fig:lesionnet}).
+
+\begin{figure}[H]\centering
+\resizebox{0.98\textwidth}{!}{\input{figures/lesionnet.tex}}
+\caption{LesionEvidenceNet. Dashed lines: the outline selects the regions but receives no learning signal from the classifier. The score of a class is the exact sum of the green parts and the starting point.}
+\label{fig:lesionnet}\end{figure}
+
+\textbf{Backbone and outline.} A ConvNeXt-Tiny network \cite{convnext} extracts features at four resolutions. A top-down decoder in the style of a feature pyramid \cite{fpn} joins them and predicts a map $m$ with the probability of a lesion at every point. The decoder is trained with the expert masks.
+
+\textbf{Regions.} The features of the last two stages are joined into a map $e$ with 256 channels. From the outline we derive the inside region $r_\mathrm{in}=m$ and the ring $r_\mathrm{ring}=\max\nolimits_{5\times5}(m)-m$, which covers the tissue close to the border. The average of the features in a region $r$ is
+\begin{equation}
+v_r = \frac{\sum_{x} r(x)\, e(x)}{\sum_x r(x) + \varepsilon}.
+\end{equation}
+The value $f$ says how clearly a lesion was found. It is the mean of the highest 0.5\% of the values in $m$.
+
+\textbf{Additive score.} The score of class $c$ is
+\begin{equation}\label{eq:additive}
+s_c = \underbrace{b_c}_{\text{starting point}} + \underbrace{w_c^{\top} v_\mathrm{all}}_{\text{whole image}} + \underbrace{u_c f}_{\text{lesion found}} + \underbrace{f\, w_c'^{\top} v_\mathrm{in}}_{\text{inside}} + \underbrace{f\, w_c''^{\top} v_\mathrm{ring}}_{\text{surrounding ring}},
+\end{equation}
+where $v_\mathrm{all}$ is the average over the whole image and each region has its own normalisation and linear layer. Because Equation~\ref{eq:additive} is a plain sum, the five parts can be reported exactly as they were used. If no lesion is found, $f$ is close to zero and the lesion parts disappear.
+
+\textbf{No shortcut through the outline.} The outline is passed to the classifier without a gradient. The classifier can read it but cannot bend it to its own advantage. The outline therefore keeps its meaning: it is learned from the experts only.
+
+\textbf{Limits of the explanation.} The parts are exact for the \emph{calculation}. The features inside a region also contain some information from outside it, because deep features look at a larger area. The parts show which region the model used, not a medical cause.
+
+\subsection{Training}
+All models were trained in the same way: 30 passes over the data, batches of 16 images, the optimiser AdamW with weight decay 0.02, a short warm-up followed by a cosine decrease of the learning rate, and limited gradient size. New layers used a learning rate of $5\cdot10^{-4}$. The pretrained layers used $3\cdot10^{-4}$ (EfficientNet-B0), $10^{-4}$ (ResNet50, DenseNet121) or $5\cdot10^{-5}$ (Swin-T and LesionEvidenceNet). The loss was the cross-entropy with weights for the unequal classes and label smoothing of 0.05. LesionEvidenceNet additionally used the pixel-wise cross-entropy and the Dice loss \cite{vnet} for the outline. The final weights are a running average over the training steps. The number of passes was fixed in advance, so no model could choose its best moment. Training ran on an NVIDIA RTX 4070 Ti SUPER graphics card.
+
+\section{Combined Decision}
+\subsection{Cross-validation}
+The 630 development images were divided into five parts. Related images always stayed in the same part. Each model was trained five times, each time without one part, and predicted the part it had not seen. These out-of-fold predictions were used for all decisions. Seventeen images that have a published duplicate in another part were not scored, so \cvn{} images count. Results for the combination are cross-fitted: the settings used for one part come from the other four.
+
+\subsection{Calibration and Weights}
+The scores $z_j$ of model $j$ are divided by a temperature $T_j$ \cite{guo} before they become chances:
+\begin{equation}
+p_j = \mathrm{softmax}(z_j / T_j).
+\end{equation}
+The weight of a model follows from its balanced accuracy $a_j$ in cross-validation:
+\begin{equation}
+w_j = \frac{\log\frac{a_j}{1-a_j}}{\sum_k \log\frac{a_k}{1-a_k}}.
+\end{equation}
+This is the weight that a voter of accuracy $a_j$ receives in the optimal weighted majority rule for independent voters with two options. Our models are not independent and there are three classes, so we use it as a sensible rule and not as a proven optimum.
+
+\subsection{Vote and Result Rule}
+Each model votes for its most likely class. The class with the largest total weight wins. The \emph{chance} is the weighted average of the calibrated chances. Table~\ref{tab:rule} gives the rule that turns both into the result. It is written in one place of the program and used by the result page, the dashboard, the history, the comparison and the report.
+
+\begin{table}[H]\centering\small
+\caption{Result rule with the limit of 70\%.}\label{tab:rule}
+\begin{tabularx}{\textwidth}{X L{0.38\textwidth}}
+\toprule
+Situation & Result \\
+\midrule
+The vote is malignant and the chance is at least 70\% & Malignant \\
+At least one model says malignant, but the first row does not apply & Inconclusive -- possible malignant \\
+No model says malignant, and the chance is below 70\% or no class has more than half of the weight & Inconclusive \\
+No model says malignant, and the winning class has at least 70\% & Benign or Normal \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The second row is deliberately strict: one voice for malignant is enough to prevent a harmless result. The price is a higher number of false alarms, which Chapter~\ref{ch:results} reports together with less strict versions.
+
+\section{Explanations}
+\subsection{Heatmaps}
+For every model we compared Grad-CAM and Grad-CAM++ on the lesion images of the cross-validation and chose the method whose highest point lay inside the expert outline more often. The heatmap of the result is the weighted average of the heatmaps of those models that voted for the result.
+
+\subsection{Blur Test}
+A heatmap can look convincing and still be irrelevant. For each analysis the platform blurs only the area with a heat of at least \highlight{} of the maximum and asks the models again. If the chance falls by at least ten percentage points, the area mattered. If it hardly changes, the user is told to read the heatmap with caution. In the evaluation we also blurred an area of the same shape in other places, to see whether the marked place is special.
+
+\subsection{Evidence and Outline}
+The platform shows the parts of Equation~\ref{eq:additive} as a table and as a sentence, for example that the inside of the lesion spoke most for the chosen class. The outline of the lesion is drawn on the image with its size and position in pixels. The images carry no scale, so no size in millimetres is given.
+
+\subsection{Reference Images and Familiarity}
+The features of all models form a fingerprint of the image. The platform compares it with the fingerprints of the development images and shows the most similar images of each class with the expert outline. If even the nearest image is less similar than 98\% of the development images are to their nearest neighbour, the user is warned that the image looks unfamiliar.
+
+\subsection{Text and Questions}
+A text in plain language is built only from measured numbers. A question box lets the user ask, for example, why a result was given or whether it can be wrong. The answer is created by retrieval-augmented generation \cite{rag}: the saved result and the best matching sections of the project notes, found with the BM25 method \cite{bm25}, are given to a small language model (Gemma~3 with 4 billion parameters) that runs on the same computer. The model must use only these facts and must not diagnose, describe the lesion or advise a treatment. If the language model is not available, the matching notes are shown directly.
+
+\section{Implementation}
+\subsection{Database}
+Figure~\ref{fig:database} shows the tables. Each patient belongs to the researcher who created the record. A study is one uploaded file with its scan date and side. A prediction stores the result, all chances, the explanation and the version of the models, so an old result stays understandable after an update.
+
+\begin{figure}[htbp]\centering
+\resizebox{0.98\textwidth}{!}{\input{figures/database.tex}}
+\caption{Database tables and their relations (selected fields).}
+\label{fig:database}\end{figure}
+
+\subsection{Web Application}
+The interface is a single-page application written with React. Figures~\ref{fig:dashboard} to~\ref{fig:compare} show the main pages.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth,height=0.42\textheight,keepaspectratio]{images/v3_dashboard.png}
+\caption{Dashboard: results of all images and the cases that wait for review.}
+\label{fig:dashboard}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth,height=0.36\textheight,keepaspectratio]{images/v3_upload.png}
+\caption{Upload of several images with a scan date and the side of the breast.}
+\label{fig:upload}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth,height=0.88\textheight,keepaspectratio]{images/v3_result.png}
+\caption{Result page with status, votes, heatmap and explanation.}
+\label{fig:result}\end{figure}
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth,height=0.5\textheight,keepaspectratio]{images/v3_compare.png}
+\caption{Comparison of two scans of one patient. For this demonstration, two test images of different lesions were entered with invented dates.}
+\label{fig:compare}\end{figure}
+
+\textbf{Comparison of two scans.} The page places two analyses of one patient side by side, ordered by scan date, with the change of the result, of the chances and of the outlined area. It states that this cannot prove growth, because the scale and the position of the probe are unknown. It also warns if the sides differ or if the two results come from different versions of the models.
+
+\textbf{Dashboard.} Images that were analysed again count once. The review list places malignant results first, then possible malignant and inconclusive ones, until an expert has recorded an opinion.
+
+\FloatBarrier
+\subsection{Security and Safe Failure}
+Passwords are hashed, access tokens expire and can be revoked, and changing the password ends all other sessions. Uploads are checked by size, file signature and content; colour photographs are rejected. The server compares the SHA-256 fingerprint of all five model files and of the reference images with the model contract. If one of them differs, or if the contract is missing, analysis is refused.
+
+\section{Evaluation Method}\label{sec:metrics}
+We report accuracy, precision, recall (sensitivity), specificity, F1-score, the area under the ROC curve (ROC-AUC) and the confusion matrix. Precision, recall and F1 are averaged over the classes with equal weight. For the medical question we also give the sensitivity and specificity for malignant against the rest.
+
+The 95\% confidence intervals come from 2,000 bootstrap samples. Copies of one lesion were always drawn together, because they are not independent. Two systems are compared on the same images with the exact McNemar test \cite{mcnemar}.
+
+The heatmaps are measured with the pointing game \cite{pointing}, which is the share of images whose hottest point lies inside the expert outline. As a baseline we use a map that always points to the centre, because lesions are often in the centre. The outlines of our own model are measured with the Dice coefficient.
+
+\textbf{Order of the work.} The test set had already been scored for two earlier versions of this project. We knew those results when we built the final version. No setting was chosen on the test images, but the test set is not completely new to us. For this reason we give the cross-validation results the same importance.

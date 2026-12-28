@@ -1,0 +1,14 @@
+\chapter*{Appendix B: Reproducing the Results}
+\addcontentsline{toc}{chapter}{Appendix B: Reproducing the Results}
+The folder \texttt{ml} contains every script. They are run in this order:
+\begin{enumerate}[leftmargin=2em]
+\item \texttt{prepare\_data.py}: groups duplicates and writes the fixed split.
+\item \texttt{check\_leakage.py} and \texttt{duplicates.py}: second and third check for copies across the split.
+\item \texttt{train\_v3.py cv}: cross-validation of each model; writes the out-of-fold predictions.
+\item \texttt{decide\_v3.py}: chooses the image size, calibration and weights and lists the effect of the result rule.
+\item \texttt{xai\_v3.py}: chooses the heatmap method and the limit for unfamiliar images.
+\item \texttt{train\_v3.py final}: trains the final models on all development images.
+\item \texttt{evaluate\_v3.py}: scores the test images and creates all result tables and figures.
+\item \texttt{export\_model.py}: copies the models to the platform and writes the model contract with the SHA-256 fingerprints.
+\end{enumerate}
+The random seed is 42. The numbers in Chapter~\ref{ch:results} are inserted from the file \path{ml/outputs/v3/evaluation.json} by the script \texttt{report\_numbers.py}.

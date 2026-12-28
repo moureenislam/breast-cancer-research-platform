@@ -1,0 +1,157 @@
+[
+  {
+    "step": "Landing page loads and links to sign-up",
+    "result": "PASS",
+    "detail": "0.5s"
+  },
+  {
+    "step": "Register a researcher account (validation + success)",
+    "result": "PASS",
+    "detail": "0.9s"
+  },
+  {
+    "step": "Sign out and sign in again (wrong password rejected)",
+    "result": "PASS",
+    "detail": "1.2s"
+  },
+  {
+    "step": "Create three de-identified patients",
+    "result": "PASS",
+    "detail": "1.4s"
+  },
+  {
+    "step": "Duplicate patient code is rejected",
+    "result": "PASS",
+    "detail": "0.1s"
+  },
+  {
+    "step": "Colour photograph is rejected with a clear message",
+    "result": "PASS",
+    "detail": "0.1s"
+  },
+  {
+    "step": "Upload + analyse a malignant test image (BC-101)",
+    "result": "PASS",
+    "detail": "2.0s"
+  },
+  {
+    "step": "Upload + analyse a benign test image (BC-102)",
+    "result": "PASS",
+    "detail": "2.2s"
+  },
+  {
+    "step": "Upload + analyse a normal test image (BC-103)",
+    "result": "PASS",
+    "detail": "2.2s"
+  },
+  {
+    "step": "Several images at once, with scan date and breast side",
+    "result": "PASS",
+    "detail": "2.9s"
+  },
+  {
+    "step": "One status everywhere: possible malignant is never shown as harmless",
+    "result": "PASS",
+    "detail": "1.0s"
+  },
+  {
+    "step": "Compare two scans of one patient",
+    "result": "PASS",
+    "detail": "0.9s"
+  },
+  {
+    "step": "Expert opinion is saved and does not change the AI result",
+    "result": "PASS",
+    "detail": "0.3s"
+  },
+  {
+    "step": "Question box answers from the saved result",
+    "result": "PASS",
+    "detail": "2.4s"
+  },
+  {
+    "step": "Heatmap views switch between the vote, the important area and each model",
+    "result": "PASS",
+    "detail": "3.0s"
+  },
+  {
+    "step": "Reference library: switch class and load more images",
+    "result": "PASS",
+    "detail": "1.2s"
+  },
+  {
+    "step": "Generate and download the PDF report",
+    "result": "PASS",
+    "detail": "0.8s"
+  },
+  {
+    "step": "PDF reference upload is stored but not analysed",
+    "result": "PASS",
+    "detail": "1.8s"
+  },
+  {
+    "step": "Patient profile shows studies, predictions and report; re-analyse works",
+    "result": "PASS",
+    "detail": "1.4s"
+  },
+  {
+    "step": "Dashboard shows live counts and charts",
+    "result": "PASS",
+    "detail": "0.5s"
+  },
+  {
+    "step": "Prediction history lists analyses and filters by patient code",
+    "result": "PASS",
+    "detail": "0.7s"
+  },
+  {
+    "step": "Reports page lists the generated report",
+    "result": "PASS",
+    "detail": "0.5s"
+  },
+  {
+    "step": "Model card shows test metrics, confusion matrix and XAI evaluation",
+    "result": "PASS",
+    "detail": "0.6s"
+  },
+  {
+    "step": "Profile page: name change persists",
+    "result": "PASS",
+    "detail": "0.6s"
+  },
+  {
+    "step": "Admin: user management and audit log",
+    "result": "PASS",
+    "detail": "1.0s"
+  },
+  {
+    "step": "Delete a patient (confirmation dialog) removes it from the list",
+    "result": "PASS",
+    "detail": "0.2s"
+  },
+  {
+    "step": "Page refresh signs the user out (token kept in memory only)",
+    "result": "PASS",
+    "detail": "0.1s"
+  },
+  {
+    "step": "API docs and health endpoint respond",
+    "result": "PASS",
+    "detail": "1.5s"
+  },
+  {
+    "step": "Responsive layout: landing and login usable at 390 px width",
+    "result": "PASS",
+    "detail": "0.6s"
+  },
+  {
+    "step": "No unexpected browser console errors",
+    "result": "PASS",
+    "detail": "3 expected 4xx"
+  },
+  {
+    "step": "No server errors (HTTP 5xx)",
+    "result": "PASS",
+    "detail": "none"
+  }
+]

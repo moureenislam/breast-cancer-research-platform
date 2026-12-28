@@ -1,0 +1,109 @@
+{
+  "heatmap_methods": {
+    "efficientnet_b0": {
+      "split": "out-of-fold development images",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 519,
+          "pointing_game": 0.838150289017341,
+          "energy_inside": 0.3249188860727109,
+          "iou": 0.35169258646408086
+        },
+        "gradcam++": {
+          "n": 519,
+          "pointing_game": 0.8651252408477842,
+          "energy_inside": 0.3604668973473364,
+          "iou": 0.3658368434379686
+        }
+      },
+      "selected_method": "gradcam++"
+    },
+    "resnet50": {
+      "split": "out-of-fold development images",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 519,
+          "pointing_game": 0.5452793834296724,
+          "energy_inside": 0.2861032553666172,
+          "iou": 0.12998075759894712
+        },
+        "gradcam++": {
+          "n": 519,
+          "pointing_game": 0.5472061657032755,
+          "energy_inside": 0.267786430480741,
+          "iou": 0.13238138610370526
+        }
+      },
+      "selected_method": "gradcam++"
+    },
+    "densenet121": {
+      "split": "out-of-fold development images",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 519,
+          "pointing_game": 0.6994219653179191,
+          "energy_inside": 0.22283011848889925,
+          "iou": 0.2583149619291434
+        },
+        "gradcam++": {
+          "n": 519,
+          "pointing_game": 0.7263969171483622,
+          "energy_inside": 0.21124093537802066,
+          "iou": 0.2574774263540993
+        }
+      },
+      "selected_method": "gradcam++"
+    },
+    "swin_t": {
+      "split": "out-of-fold development images",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 519,
+          "pointing_game": 0.6705202312138728,
+          "energy_inside": 0.27962118234811306,
+          "iou": 0.2890598195235577
+        },
+        "gradcam++": {
+          "n": 519,
+          "pointing_game": 0.5684007707129094,
+          "energy_inside": 0.23641866290121705,
+          "iou": 0.2245767557605597
+        }
+      },
+      "selected_method": "gradcam"
+    },
+    "lesionnet": {
+      "split": "out-of-fold development images",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 519,
+          "pointing_game": 0.6242774566473989,
+          "energy_inside": 0.28215808349626614,
+          "iou": 0.23250383713547104
+        },
+        "gradcam++": {
+          "n": 519,
+          "pointing_game": 0.3853564547206166,
+          "energy_inside": 0.1252132585658884,
+          "iou": 0.15889109675863353
+        }
+      },
+      "selected_method": "gradcam"
+    }
+  },
+  "familiarity_threshold": 0.5443538427352905,
+  "familiarity_rule": "2nd percentile of the similarity to the nearest training image, out-of-fold",
+  "outline_out_of_fold": {
+    "lesion_images": 519,
+    "mean_dice": 0.7754501296430767,
+    "median_dice": 0.8940793047256925,
+    "lesions_missed_dice_below_0.1": 37,
+    "normal_images": 111,
+    "normal_images_with_a_false_outline": 37
+  }
+}

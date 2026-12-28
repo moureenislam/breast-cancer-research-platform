@@ -1,0 +1,9 @@
+\begin{tikzpicture}[u/.style={draw=black!55, fill=blue!5, ellipse, align=center, font=\scriptsize, inner sep=1.5pt, minimum width=43mm, minimum height=8mm}, a/.style={draw=black!70, fill=black!75, text=white, align=center, font=\small, minimum width=24mm, minimum height=10mm}]
+\node[a] (r) at (0,-3.3) {Researcher}; \node[a] (d) at (13.2,-3.3) {Administrator};
+\foreach \n/\y/\t in {1/0/{Register and sign in}, 2/-0.95/{Manage patient records}, 3/-1.9/{Upload several images}, 4/-2.85/{Read result and explanation}, 5/-3.8/{Compare two scans}, 6/-4.75/{Record expert opinion}, 7/-5.7/{Ask about a result}, 8/-6.65/{Create report, export list}, 9/-7.6/{Manage users, read audit log}}
+  \node[u] (u\n) at (6.6,\y) {\t};
+\foreach \n in {1,...,8} \draw (r.east) -- (u\n.west);
+\foreach \n in {1,2,4,9} \draw (d.west) -- (u\n.east);
+\begin{scope}[on background layer]\node[draw=teal, rounded corners=4pt, fit=(u1)(u9), inner sep=7pt] (box) {};\end{scope}
+\node[font=\small\bfseries, above] at (box.north) {Breast ultrasound research platform};
+\end{tikzpicture}

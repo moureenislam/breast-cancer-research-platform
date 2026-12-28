@@ -1,0 +1,113 @@
+This chapter states what the system must do, the conditions under which it was built, and its effects on people, the environment and cost. One principle guides the design: when something cannot be verified, the system must stop and say so instead of giving a result.
+
+\section{Final Specifications and Requirements}
+\subsection{Functional Requirements}
+\begin{itemize}[leftmargin=2em]
+\item Researchers can register, sign in and out, and change their profile and password.
+\item Two roles exist: \textit{researcher} and \textit{administrator}. Administrators manage accounts and read the audit log.
+\item Users can create, search, view, edit and delete patient records that carry a code instead of an identity.
+\item Users can upload several breast ultrasound images (PNG or JPEG) at once, each with a scan date and the side of the breast. PDF files can be stored as reference documents.
+\item Each image is analysed by five models. The system shows the result, the vote and the chances of every model.
+\item Every result is explained with heatmaps, the most important area, the outline and the evidence of our own model, similar reference images and a text in plain language.
+\item Results are shown as malignant, possible malignant, inconclusive, benign or normal, and the same status appears on every page and in every report.
+\item Two scans of one patient can be compared side by side.
+\item An expert can record an opinion next to the AI result without changing it.
+\item The user can ask questions about a result. The answer is produced on the same computer.
+\item A PDF report can be created, and a list of analyses can be exported.
+\item The dashboard shows the cases that wait for review, the distribution of results and the recent activity.
+\end{itemize}
+
+\subsection{Non-functional Requirements}
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Safety:} the notice ``research use only'' is always visible; the models run only if their files match the recorded fingerprints.
+\item \textbf{Privacy:} no data leave the computer; each researcher sees only their own patients.
+\item \textbf{Security:} hashed passwords, signed access tokens, checks of file type and size, and private file storage.
+\item \textbf{Traceability:} important actions are written to an audit log, and each result stores the version of the models.
+\item \textbf{Performance:} one analysis finishes within a few seconds on an ordinary processor.
+\item \textbf{Usability:} simple language, and results that do not depend on colour alone.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Requirement groups and how they were checked.}\label{tab:req-status}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth} X L{0.16\textwidth}}
+\toprule
+Requirement group & Evidence & Status \\
+\midrule
+Accounts and roles & API tests, browser tests & Implemented \\
+Patient records & API tests, including isolation between users & Implemented \\
+Upload of several images & API and browser tests, rejection of unsuitable files & Implemented \\
+Classification with five models & Comparison of the web results with the evaluated results & Implemented \\
+Explanations & Measured on lesion images; unit tests & Implemented \\
+Result rule & Test of all 243 vote combinations & Implemented \\
+Comparison of two scans & API and browser tests & Implemented \\
+Expert review, questions, reports & API and browser tests & Implemented \\
+Dashboard and export & API and browser tests & Implemented \\
+Clinical validation & Not part of this work & Open \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Societal Impact}
+A supporting tool for ultrasound could help where specialists are rare, because it can point out images that should be seen first. It can also cause harm. A false ``benign'' could delay treatment, and a false alarm causes fear and cost. For this reason the system never shows a plain benign or normal result if any model votes for malignant, and it sends uncertain cases to an expert. The system has not been validated in a clinic and must not be used for medical decisions.
+
+\section{Environmental Impact}
+Training consumes the most energy. We reduced it by starting from pretrained weights, by using small versions of each network, and by a fixed, short training of 30 passes over the data. The finished system runs on an ordinary processor and does not need a graphics card. The language model for the question box is small and also runs locally.
+
+\section{Ethical Issues}
+\textbf{Data.} The training data are public and anonymous. The platform uses patient codes, and the interface asks for a de-identified code.
+
+\textbf{Honesty about the output.} The result is called a research result, not a diagnosis. The chances of all classes and all models are always visible.
+
+\textbf{Explanations.} A heatmap shows where a model is sensitive. It is not proof that a lesion exists or that the reasoning is medically right. The interface says this next to every heatmap. The language model may explain the saved result only. It must not describe the lesion, comfort the user or advise a treatment.
+
+\textbf{Fairness.} The images come from one hospital and one period. The results may be worse for other devices and other groups of patients, and we have no data to measure this.
+
+\section{Standards and Technical Conventions}
+The project does not claim certification as a medical device. It follows common technical conventions: REST interfaces with an OpenAPI description, JSON, relational integrity in the database, hashed passwords, signed access tokens, SHA-256 fingerprints for files, and role-based access. The signs shown for comparison use the terms of the ACR BI-RADS atlas \cite{birads}.
+
+\section{Project Management Plan}
+The work was organised in the stages P1, P2 and P3 (Figure~\ref{fig:timeline}). The system was built in three versions. The first contained one model. The second contained three models with an equal vote. The third, described here, added the transformer, our own model, the weighted vote, the result rule and the new functions of the platform.
+
+\begin{figure}[H]\centering
+\input{figures/stages.tex}
+\caption{Stages of the thesis.}
+\label{fig:timeline}\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Work packages and completion criteria.}\label{tab:project-plan}
+\begin{tabularx}{\textwidth}{L{0.18\textwidth} X L{0.3\textwidth}}
+\toprule
+Work package & Main activities & Completion criterion \\
+\midrule
+Data & Search for duplicates, split, masks & Fixed list of images without overlap \\
+Models & Training of five models, cross-validation & Saved models and out-of-fold predictions \\
+Decision & Calibration, weights, result rule & Settings fixed before the test \\
+Explanation & Heatmaps, evidence, references & Measured quality on lesion images \\
+Platform & Records, analysis, comparison, review, reports & All automated tests pass \\
+Report & Thesis, paper, user guide & Numbers taken from the result files \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Risk Management}
+\begin{table}[H]\centering\small
+\caption{Main risks and countermeasures.}\label{tab:risks}
+\begin{tabularx}{\textwidth}{L{0.27\textwidth} L{0.1\textwidth} X}
+\toprule
+Risk & Impact & Countermeasure \\
+\midrule
+A malignant case is shown as harmless & High & Result rule with the status ``possible malignant''; expert review list \\
+Output is read as a diagnosis & High & Permanent notice, visible uncertainty, careful wording \\
+Duplicates make the results too good & High & Two own checks and a published list of duplicates \\
+Settings are fitted to the test set & High & All decisions by cross-validation on development images \\
+Wrong or changed model files & High & SHA-256 check; analysis is refused if a file differs \\
+Patient data are exposed & High & Codes, access control, private storage, no external services \\
+The language model invents facts & Medium & Answers limited to saved facts and project notes; fixed notice; can be switched off \\
+Heatmaps are misread & Medium & Blur test for each image and a warning next to the heatmap \\
+Image is not a breast ultrasound & Medium & Check for colour photographs and a warning for unfamiliar images \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Economic Analysis}
+All software is open source: React and Vite, FastAPI, SQLAlchemy, MySQL, PyTorch, ReportLab and Ollama. The models were trained on one consumer graphics card, so no cloud service was needed. The running system needs one ordinary computer. The largest costs of a real use would be clinical validation, approval as a medical product, and maintenance. We do not give an amount for these costs because we have no data for a reliable estimate.

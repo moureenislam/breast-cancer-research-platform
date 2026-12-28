@@ -1,0 +1,149 @@
+﻿{
+  "status": "NOT VERIFIED",
+  "verification": {
+    "status": "NOT VERIFIED",
+    "date": "2026-09-26",
+    "repository_commit": "1bbbcb289e2a01cbd032f90fd3788e761d146ed5",
+    "decision": "OPTION B — NOT VERIFIED",
+    "sources": [
+      {
+        "url": "https://pubs.rsna.org/doi/10.1148/ryai.240550",
+        "kind": "Primary peer-reviewed paper",
+        "verified": "MSK training cohort, architecture, channels, normalization summary, section probabilities, max breast aggregation, and external Duke evaluation."
+      },
+      {
+        "url": "https://pubs.rsna.org/doi/10.1148/ryai.200231",
+        "kind": "Primary cited preprocessing/segmentation paper",
+        "verified": "The cited work describes DCE-in as first postcontrast minus precontrast signal and DCE-out as the subsequent postcontrast washout slope."
+      },
+      {
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12092851/",
+        "kind": "Primary cross-site methods paper; later preprocessing variant",
+        "verified": "This related pipeline explicitly divides first-post minus precontrast signal by the acquisition interval and fits DCE-out as a linear postcontrast slope; it does not establish that this interval scaling matches the candidate checkpoint's original preprocessing."
+      },
+      {
+        "url": "https://github.com/lkshrsch/BreastCancerDiagnosisMRI/tree/1bbbcb289e2a01cbd032f90fd3788e761d146ed5",
+        "kind": "Upstream model repository, pinned commit",
+        "verified": "Actual Python implementation, input channels, clinical branch, prediction flow, Grad-CAM code, sample file names, checkpoint file."
+      },
+      {
+        "url": "https://www.cancerimagingarchive.net/collection/duke-breast-cancer-mri/",
+        "kind": "Official TCIA collection page",
+        "verified": "DICOM modality/sequences, cohort structure/counts, annotation availability, download route, CC BY-NC 4.0 collection terms, Frame of Reference UID caveat."
+      },
+      {
+        "url": "https://www.cancerimagingarchive.net/data-usage-policies-and-restrictions/",
+        "kind": "Official TCIA data usage policy",
+        "verified": "Non-identification obligation and required data attribution/citation."
+      }
+    ]
+  },
+  "dataset": {
+    "name": "Duke-Breast-Cancer-MRI / Dynamic contrast-enhanced magnetic resonance images of breast cancer patients with tumor locations",
+    "source": "The Cancer Imaging Archive, DOI 10.7937/TCIA.e3sv-re93; Duke University Hospital collection",
+    "access": "Public collection download through TCIA Data Access using the TCIA/NBIA Data Retriever; the collection page lists downloadable Images, filepath mapping tables, clinical/other features, and annotation boxes.",
+    "license_or_terms": "TCIA collection table lists CC BY-NC 4.0. TCIA usage policy additionally requires attribution/citation and prohibits attempting to identify or contact participants.",
+    "population_and_structure": "922 biopsy-confirmed invasive breast cancer patients, 922 studies, 5,161 series, and 773,253 DICOM images. One patient-level collection can include multiple DICOM series/sequences; lesion annotation boxes are supplied in a separate spreadsheet keyed by Patient ID.",
+    "labels_and_annotations": "Collection supplies clinical/pathology data and radiologist lesion bounding boxes (spreadsheet), not a guaranteed benign/malignant label for every breast. The model paper's Duke evaluation labels the lesion breast malignant and the contralateral breast without malignant pathology benign.",
+    "model_suitability": "The paper reports external testing on Duke axial examinations. This establishes dataset-level evaluation compatibility after its image preparation, but does not establish that raw Duke DICOM can be passed directly through the repository's supplied preprocessing."
+  },
+  "input": {
+    "modality": "Breast dynamic contrast-enhanced MRI (DCE-MRI)",
+    "raw_dataset_format": "DICOM series",
+    "repository_model_format": "Three preprocessed 3D NIfTI volumes (.nii.gz): T1 postcontrast, DCE-in, and DCE-out. The committed demo names them T1_axial_02.nii.gz, T1_axial_slope1.nii.gz, and T1_axial_slope2.nii.gz.",
+    "required_sequences": "Repository inference expects the three already-formed volumes above. TCIA documents a non-fat-saturated T1-weighted series, a fat-saturated gradient-echo T1-weighted precontrast series, and mostly three to four postcontrast series. The exact sequence-to-channel conversion is not implemented in the repository.",
+    "dimensions": "Per-section image tensor is 512x512x3. Each volume is 3D and the first array dimension is iterated as sections; depth is variable.",
+    "channels": [
+      "0: first postcontrast T1-weighted image (T1post)",
+      "1: DCE-in (repository demo maps T1_axial_slope1.nii.gz)",
+      "2: DCE-out (repository demo maps T1_axial_slope2.nii.gz)"
+    ],
+    "orientation": "The published model operates on 2D sections of a breast volume and reports sagittal training plus axial testing. The repository loader accepts an axial/sagittal mode but does not perform a canonical orientation transform; it uses the NIfTI data array and diagonal entries of its affine for in-plane resampling. Correct anatomical section mapping is therefore not independently established for arbitrary input.",
+    "clinical_features": {
+      "required": true,
+      "shape": [11],
+      "features_in_training_code_order": [
+        "Family Hx",
+        "Age",
+        "ETHNICITY_HISPANIC OR LATINO",
+        "ETHNICITY_NOT HISPANIC",
+        "ETHNICITY_UNKNOWN",
+        "RACE_ASIAN-FAR EAST/INDIAN SUBCONT",
+        "RACE_BLACK OR AFRICAN AMERICAN",
+        "RACE_NATIVE AMERICAN-AM IND/ALASKA",
+        "RACE_NATIVE HAWAIIAN OR PACIFIC ISL",
+        "RACE_UNKNOWN",
+        "RACE_WHITE"
+      ],
+      "evidence": "The inference script builds USE_CLINICAL=True and passes a 11-value clinical vector; checkpoint tensor shapes include a (35,16) dense kernel after concatenating 24 image features and 11 clinical values. Image-only inference is not compatible with this checkpoint architecture.",
+      "unresolved": "The committed inference example uses a fixed demonstration vector, while repository training code's current train_model.py sets USE_CLINICAL=False. Feature value preprocessing and the training run that produced this exact checkpoint are not reproducibly tied together."
+    }
+  },
+  "preprocessing": {
+    "registration": "Paper says pre/postcontrast T1 images were coregistered with NiftyReg. Repository inference code does not perform registration and assumes its three input NIfTI volumes are already aligned.",
+    "dce_channel_generation": "The candidate paper and its cited 2022 preprocessing work describe DCE-in as first postcontrast T1 minus precontrast T1 and DCE-out as the signal-intensity slope across subsequent postcontrast scans. A later related multi-site pipeline explicitly divides DCE-in by acquisition interval; whether that time scaling matches the candidate checkpoint is unresolved. The candidate repository code does not calculate either channel: it consumes already-formed NIfTI arrays and maps filenames slope1/slope2 to DCE-in/DCE-out. Exact slope fitting, timing edge cases, and demo-channel parity remain unverified.",
+    "repository_loader_steps": [
+      "Load three NIfTI arrays with nibabel.",
+      "Use the first volume's diagonal affine entries to compute target in-plane voxel dimensions of 0.4 mm; resize all three arrays to the computed target shape with scikit-image resize, preserve_range=True, anti_aliasing=True.",
+      "Pad dimensions smaller than 512; estimate a breast crop center from thresholded/filtered projections when breast_center=0; crop/pad to a 512x512 field. For axial mode, it estimates chest/breast from the central slice and max projection; for sagittal mode it uses a side-dependent slice.",
+      "If a T1 precontrast path is supplied, divide all channels by that volume's 95th intensity percentile. The committed demo passes an empty path, so this step is skipped for its already-preprocessed sample.",
+      "Divide T1post by 40, DCE-in by 0.3, and DCE-out by 0.12; stack channels in that order as the final axis."
+    ],
+    "paper_normalization": "Paper describes division of all three channels by the exam's precontrast T1 95th percentile, followed by training-set channel factors 40, 0.3, and 0.12 respectively.",
+    "limitations": "Repository loader does not verify matching affine/orientation among channels, does not perform raw DICOM series selection/conversion, does not create DCE channels, and does not itself coregister images. Its output-axis/anatomical-plane mapping and crop behavior need testing on TCIA cases."
+  },
+  "model": {
+    "name": "BreastCancerDiagnosisMRI",
+    "architecture": "A plain 2D convolutional classifier implemented in UNet_v0_2D_Classifier; despite the function name, the code has no decoder, upsampling path, or skip connections and is not a U-Net. One initial 1x1 Conv2D plus twelve 3x3 Conv2D layers, each of the latter followed by BatchNorm and ReLU; five 2x2 max-pooling steps; flatten; Dense(24, relu); concatenate 11 clinical features; Dense(16, relu); Dense(2, softmax).",
+    "framework": "TensorFlow Keras. Repository env.yaml pins an old Python 3.7 / TensorFlow 2.0.0 GPU environment; README also lists several TensorFlow versions as tested. Current environment did not have TensorFlow.",
+    "repository_commit": "1bbbcb289e2a01cbd032f90fd3788e761d146ed5",
+    "source_paths": [
+      "Make_Prediction_on_MRI.py",
+      "code/utils.py"
+    ],
+    "input_shape": [[null, 512, 512, 3], [null, 11]],
+    "output_shape": [null, 2],
+    "labels": ["benign/negative (index 0)", "malignant (index 1)"],
+    "checkpoint": {
+      "status": "PRESENT; shape metadata inspected, TensorFlow load/forward pass not run",
+      "filename": "pretrained_model_weights.npy",
+      "path": "model/pretrained_model_weights.npy",
+      "size_bytes": 16522036,
+      "sha256": "85475a295bc4e8fda9deADF51BEED33E8741A00A6757334C8B12AADDCE627E90",
+      "git_lfs": "Not an LFS pointer; Git tree reports a 16,522,036-byte blob and file begins with NumPy .npy magic.",
+      "numpy_payload": "NumPy object array of 80 entries. All tensor shapes inspected and structurally match the USE_CLINICAL=True architecture, including final dense shapes (64512,24), (35,16), and (16,2). Keras model.set_weights was not executed because TensorFlow is unavailable.",
+      "checkpoint_license": "NOT VERIFIED"
+    },
+    "repository_license": "NOT VERIFIED. GitHub repository API reports no license metadata and the pinned repository tree has no LICENSE file. No checkpoint-specific license statement was found."
+  },
+  "inference": {
+    "section_level_output": "The script calls model.predict([X, tiled_11_feature_clinical_vector]) and selects output column -1. Training data preparation maps label 0 to Benign and label 1 to Malignant; therefore the selected value is the class-1 malignant softmax score for each section.",
+    "breast_level_aggregation": "Maximum malignant section score across the volume; argmax section index identifies the max-scoring section.",
+    "probability_interpretation": "Two-class softmax outputs [benign, malignant]. The malignant score is a model score/probability output, not evidence of calibration as an individual clinical risk."
+  },
+  "xai": {
+    "method": "Repository implements gradient-based Grad-CAM: gradients of selected output score with respect to a convolutional activation, channel gradients pooled by max, activation maps weighted/summed, ReLU and normalization, then JET-colored overlay.",
+    "target_layer": "Runtime selector is the second-last model layer whose generated name starts with 'activation'; exact resolved layer name not pinned or recorded. Target-layer/checkpoint execution compatibility NOT VERIFIED.",
+    "target_class": "Hard-coded output index 1; training code maps index 1 to malignant.",
+    "heatmap": "Feature-map-resolution 2D map (architecture implies 16x16), converted to 8-bit JET and resized for a 512x512 overlay. The code returns the low-resolution heatmap and the resized overlay.",
+    "input_requirements": "One 512x512x3 section and the corresponding 11-element clinical vector; multi-input TensorFlow Keras model."
+  },
+  "reproduction_test": {
+    "script": "backend/tools/verify_candidate_mri_model.py",
+    "status": "NOT INDEPENDENTLY REPRODUCED LOCALLY",
+    "result": "Checkpoint downloaded to system temp and inspected with NumPy; SHA-256 and tensor shapes recorded. TensorFlow import is unavailable in this environment, so Keras set_weights, a real sample forward pass, output runtime shape, and Grad-CAM execution could not be tested. The committed upstream notebook contains saved output indicating an earlier develop-branch run under TensorFlow 2.17 completed prediction and reached/completed the Grad-CAM plotting path, but it does not pin the source commit or checkpoint hash used in that run.",
+    "sample": "Upstream repository includes three Duke-derived axial NIfTI demo files. They are described as preprocessed channel volumes, not raw DICOM or independent evidence of broader clinical validation."
+  },
+  "upload_enabled": false,
+  "inference_enabled": false,
+  "blockers": [
+    "Primary sources describe DCE-in as postcontrast-minus-precontrast and DCE-out as the postcontrast washout slope; a later related pipeline adds division by elapsed time, but equivalence of that scaled channel to this checkpoint's expected input is unresolved. Upstream code implements neither calculation, and exact DCE-out fitting/timing plus parity of the supplied slope1/slope2 demo arrays remain unverified; a raw-DICOM-to-three-channel adapter is still missing.",
+    "Preprocessing assumes aligned input NIfTI channels and has no explicit canonical orientation/affine validation; arbitrary Duke DICOM series selection, conversion, registration, left/right partitioning, and slice-axis mapping remain unverified.",
+    "TensorFlow was unavailable, so actual Keras set_weights, a forward pass on the real Duke demo, and Grad-CAM execution could not be independently completed. The notebook's saved run is not tied to the pinned current-main commit or checkpoint hash.",
+    "The checkpoint's SHA-256 and tensor shapes are known, but its training provenance and exact producing run are not pinned; current repository train_model.py sets USE_CLINICAL=False while the checkpoint's shape and inference script require the clinical branch.",
+    "Clinical branch requires 11 demographic inputs. The inference script uses a fixed demo vector, and the current repository does not reproducibly define/normalize missing or incoming patient feature values for this checkpoint.",
+    "The GitHub repository code and model-weight licenses are NOT VERIFIED. The paper's CC BY 4.0 does not itself license repository code/weights.",
+    "Grad-CAM code's dynamically selected autogenerated layer was identified in source, but exact runtime layer identity and successful heatmap generation for this checkpoint remain unverified.",
+    "Duke data is CC BY-NC 4.0; any intended use must meet the collection terms and TCIA usage/citation requirements."
+  ]
+}

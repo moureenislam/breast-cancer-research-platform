@@ -1,0 +1,13 @@
+\begin{tikzpicture}[node distance=3.2mm, >=Latex,
+  s/.style={draw=black!55, fill=blue!4, rounded corners=2pt, text width=104mm, align=center, font=\small, inner sep=4pt}, h/.style={s, fill=teal!12}]
+\node[s] (a) {\textbf{1. Dataset:} BUSI, 780 breast ultrasound images with expert outlines};
+\node[s, below=of a] (b) {\textbf{2. Cleaning:} duplicates, contradictory labels, lookalikes across the split};
+\node[s, below=of b] (c) {\textbf{3. Split:} 114 test images set aside, 630 development images};
+\node[h, below=of c] (d) {\textbf{4. Training:} EfficientNet-B0, ResNet50, DenseNet121, Swin-T, LesionEvidenceNet};
+\node[h, below=of d] (e) {\textbf{5. Decisions by cross-validation:} image size, calibration, vote weights, heatmap method};
+\node[h, below=of e] (f) {\textbf{6. Final training} on all development images};
+\node[s, below=of f] (g) {\textbf{7. Evaluation} on the test images and measurement of the explanations};
+\node[s, below=of g] (i) {\textbf{8. Export} with file fingerprints to the web platform};
+\node[s, below=of i] (j) {\textbf{9. System tests:} model reproduction, interface, security, browser};
+\foreach \x/\y in {a/b,b/c,c/d,d/e,e/f,f/g,g/i,i/j} \draw[->] (\x) -- (\y);
+\end{tikzpicture}

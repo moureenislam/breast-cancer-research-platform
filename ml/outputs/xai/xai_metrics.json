@@ -1,0 +1,55 @@
+{
+  "model": "efficientnet_b0",
+  "target_layer": "features.8",
+  "tolerance_px": 8,
+  "delete_fraction": 0.2,
+  "mean_lesion_area_fraction": 0.10555539238721802,
+  "localisation_all_lesion_images": {
+    "gradcam": {
+      "n": 95,
+      "pointing_game": 0.8631578947368421,
+      "energy_inside": 0.34044833778737627,
+      "iou": 0.3262290608471256
+    },
+    "gradcam++": {
+      "n": 95,
+      "pointing_game": 0.8315789473684211,
+      "energy_inside": 0.3430422126713797,
+      "iou": 0.3307295414452936
+    },
+    "center": {
+      "n": 95,
+      "pointing_game": 0.43157894736842106,
+      "energy_inside": 0.17711338910655391,
+      "iou": 0.1987597990194561
+    }
+  },
+  "localisation_correctly_classified": {
+    "gradcam": {
+      "n": 73,
+      "pointing_game": 0.9041095890410958,
+      "energy_inside": 0.33947005193865515,
+      "iou": 0.3352137979942657
+    },
+    "gradcam++": {
+      "n": 73,
+      "pointing_game": 0.8767123287671232,
+      "energy_inside": 0.3424294633888129,
+      "iou": 0.3439971334945643
+    }
+  },
+  "faithfulness_deletion": {
+    "gradcam": {
+      "mean_drop_top20_cam": 0.3671229274518657,
+      "mean_drop_random20": 0.38281377974629466,
+      "images_where_cam_drop_exceeds_random": 0.45614035087719296,
+      "n": 114
+    },
+    "gradcam++": {
+      "mean_drop_top20_cam": 0.33732696106297927,
+      "mean_drop_random20": 0.4148605867358071,
+      "images_where_cam_drop_exceeds_random": 0.40350877192982454,
+      "n": 114
+    }
+  }
+}

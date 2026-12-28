@@ -1,0 +1,56 @@
+\section{Results}
+\subsection{Classification}
+\begin{table*}[t]\centering
+\caption{Five Models and the Weighted Vote. Mal.\ = Sensitivity for Malignant}\label{tab:models}
+\input{tables/models.tex}
+\end{table*}
+
+Table~\ref{tab:models} shows the results at \res{size} pixels, the size that gave the vote the higher macro F1 in cross-validation (the alternative was 320 pixels). Swin-T was the best single model in cross-validation. The vote reached \res{cv.vote.acc} there and \res{test.acc} on the test images (95\% interval \res{ci.acc}), with F1 \res{test.f1} (\res{ci.f1}) and ROC-AUC \res{test.auc} (\res{ci.auc}). The sensitivity for malignant was \res{test.mal} (\res{ci.mal}) and the specificity \res{test.spec}. Counting copies as one image leaves \res{lesion.n} lesions and an accuracy of \res{lesion.acc}. The previous version of our system, three CNNs with equal votes and a shorter training, reached \res{old.acc} on the same images ($\res{old.p}$).
+
+\subsection{Ablation}
+\begin{table}[t]\centering
+\caption{Ablation in Cross-Validation (\cvn{} Images)}\label{tab:ablation}
+\input{tables/ablation.tex}
+\end{table}
+
+LesionEvidenceNet corrected \res{cv.backbone.fixes} errors of the same backbone without additive evidence and made \res{cv.backbone.breaks} new ones ($\res{cv.backbone.p}$, Table~\ref{tab:ablation}). The exact explanation therefore had no measurable cost, but we do not claim a gain. The transformer raised the accuracy of the three CNNs from \res{cv.three.acc} to \res{cv.four.acc}. The fifth model gave the highest ROC-AUC but no higher accuracy, and equal votes performed like weighted votes, because the models are similarly good.
+
+\subsection{Result Rule}
+\begin{table}[t]\centering
+\caption{Status Shown to the User. Malignant / Other Images}\label{tab:rule}
+\begin{tabular}{lcc}
+\toprule
+Status & Cross-validation & Test \\
+\midrule
+Malignant & \res{rule.cv.malshown} / \res{rule.cv.falsemal} & \res{rule.test.malshown} / \res{rule.test.falsemal} \\
+Possible malignant & \res{rule.cv.malposs} / \res{rule.cv.alarm} & \res{rule.test.malposs} / \res{rule.test.alarm} \\
+Inconclusive & \res{rule.cv.malinc} / \res{rule.cv.otherinc} & \res{rule.test.malinc} / \res{rule.test.otherinc} \\
+Benign or normal & \res{rule.cv.hidden} / \res{rule.cv.otherclear} & \res{rule.test.hidden} / \res{rule.test.otherclear} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rule} shows what a user sees. The system warned about \res{rule.cv.warned} of the malignant images in cross-validation and \res{rule.test.warned} in the test. The remaining \res{rule.cv.hidden} and \res{rule.test.hidden} malignant images were shown as benign or normal, because no model voted for malignant. The cost was a possible malignant status for \res{rule.cv.alarmshare} and \res{rule.test.alarmshare} of the other images. A clear answer was given for \res{rule.test.decided} of the test images and was right in \res{rule.test.right}. In cross-validation, requiring two malignant votes would have reduced the false warnings from \res{rule.cv.alarm} to \res{two.alarm} but raised the missed malignant images from \res{rule.cv.hidden} to \res{two.hidden}. When all five models agreed, \res{agree.5.acc} of the test results were right; when three agreed, \res{agree.3.right} of \res{agree.3.n}.
+
+\subsection{Explanations}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{images/examples_v3.png}
+\caption{Test examples: expert outline (yellow), heatmap of the vote and outline by LesionEvidenceNet (blue).}\label{fig:examples}
+\end{figure}
+
+On the \res{loc.n} test images with a lesion the highest point of the heatmap was in the lesion in \res{point.vote} of the images, against \res{point.center} for the central map; the overlap was \res{iou.vote} against \res{iou.center}. Blurring the marked area lowered the chance by \res{blur.drop} percentage points, blurring the same shape elsewhere by \res{blur.other} (95\% interval of the difference \res{blur.lo} to \res{blur.hi}). The outline of LesionEvidenceNet had a mean Dice coefficient of \res{dice.test} (median \res{dice.test.median}). It missed the lesion in \res{dice.test.missed} images. In cross-validation it drew an outline in \res{dice.cv.falseout} of \res{dice.cv.normal} normal images. Fig.~\ref{fig:examples} shows examples.
+
+\section{Web Platform}
+The platform has a browser interface, an application server and a relational database. It stores patients by code, accepts several images at once, and shows the status, the votes, the heatmaps, the terms of (\ref{eq:sum}) and similar reference images. Two scans of one patient can be compared, and an expert can record an opinion that is stored next to the AI result. The rule is implemented once and used by every page and report. The server compares the SHA-256 fingerprint of each model with the evaluated files and refuses to run others. Questions about a result are answered by retrieval \cite{bm25,rag} and a small language model on the same computer, which receives the saved result and the project notes but not the image. Five models with heatmaps need about \res{ms} seconds per image on a desktop processor.
+
+\section{Discussion}
+The additive score gives an explanation that is exact for the last step of the calculation. A reader can see whether the inside of the lesion, its surroundings or the whole image decided. It does not show that the features are medically meaningful, and we did not test with physicians whether it helps them.
+
+The vote was not better than the best single model. Its value lies in the agreement of the models, which separates reliable from unreliable results, and in the rule that is built on it. The rule cannot help when all models make the same mistake.
+
+Published accuracies on BUSI are often higher \cite{vitens,ref11}, but the splits differ and the treatment of copies is often not described. We consider a check against the published duplicate list necessary for a fair comparison.
+
+\textbf{Limitations.} The data come from one hospital, and there is no external test. The test set is small and was scored for two earlier versions. BUSI has no patient identifiers, so different views of one patient may be on both sides of the split. A large part of the gain over our previous version probably comes from training on more images with a longer recipe, not from the new models. The result rule has not been approved by a clinician.
+
+\section{Conclusion}
+A breast ultrasound network can report its decision as an exact sum of image regions without a measurable loss of accuracy. Together with a vote of five models and a rule that gives possible malignancy its own status, it forms a system that shows its reasons and its doubts. The next steps are validation on data from other hospitals and a study with radiologists.

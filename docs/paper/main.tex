@@ -1,0 +1,92 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\input{numbers.tex}
+\begin{document}
+
+\title{Additive Lesion Evidence and a Cautious Weighted Vote for Explainable Breast Ultrasound Classification}
+
+\author{\IEEEauthorblockN{Adila Zaheen, Abrar Jahin Abtahi, Towheeda Sultana, Fardin Haq Ohin, Tasnim Tanjila and Abdullah Al Nakib}
+\IEEEauthorblockA{Department of Computer Science and Engineering, Brac University, Dhaka, Bangladesh}}
+
+\maketitle
+
+\input{abstract}
+
+\section{Introduction}
+Breast cancer is the most frequently diagnosed cancer in women worldwide \cite{ref1}. Ultrasound is affordable, uses no ionising radiation and works in dense tissue, but its interpretation depends on the reader. Deep networks reach high accuracy on public breast ultrasound data. Three problems remain before such results can be trusted.
+
+First, the explanation is usually a heatmap computed after the decision. It approximates the calculation of the network, and its quality is seldom measured \cite{ref17,ref20}. Second, a classifier always answers, also when its evidence is weak or when several models contradict each other. In cancer detection a wrong ``benign'' is more harmful than an open ``inconclusive''. Third, the most used public dataset, BUSI \cite{busi}, contains many copies of the same picture \cite{busiletter}. A random split places copies in training and test data and makes the measured accuracy too high.
+
+This paper addresses the three problems together. Its contributions are:
+\begin{itemize}
+\item \emph{LesionEvidenceNet}, a network that outlines the lesion and whose class score is the exact sum of the contributions of the whole image, the presence of a lesion, the inside of the lesion and the ring of tissue around it;
+\item a weighted vote of five models, among them a transformer, with a result rule that never shows a plain benign or normal result if any model votes for malignant;
+\item an evaluation without copies across the split, checked against a published list of duplicates, that measures explanations as well as classification;
+\item a web platform in which the same models, rule and explanations are used with patient records, comparison of scans and expert review.
+\end{itemize}
+
+\section{Related Work}
+\textbf{Regions of the lesion.} FMRNet \cite{fmrnet} fuses features of the tumour and of the area around it with learned modules and shows that the surrounding tissue is informative. RMTL-Net \cite{rmtl} segments and classifies jointly and applies attention to the tumour, peritumoral and background regions that it predicts. MTL-OCA \cite{mtloca} uses predicted masks and object-contextual attention. In these networks the regions are mixed by learned fusion, so the share of one region in the final score is not directly available.
+
+\textbf{Interpretable by design.} The concept bottleneck model of Bunnell et al. \cite{cbm} predicts BI-RADS terms \cite{birads} first and derives the decision from them. It needs annotations that BUSI does not provide. In the literature that we searched, we found no breast ultrasound classifier whose class score is an exact sum over lesion, surrounding tissue and whole image.
+
+\textbf{Transformers and ensembles.} Al-Tam et al. \cite{vitens} combine ViT and DeiT and report 94.27\% accuracy for the three BUSI classes. Jabeen et al. \cite{ref11} report 99.1\% with feature fusion on augmented data. Comparisons with such numbers need care, because Paw\l{}owska et al. \cite{busiletter} found copies, contradictory labels and pictures of the axilla in BUSI.
+
+\section{Materials and Methods}
+\subsection{Data Without Shared Copies}
+BUSI has 780 B-mode images: 437 benign, 210 malignant and 133 normal, with expert masks. We grouped copies by file hash and perceptual hash, excluded 18 images whose copies carry different labels, and divided the remaining 762 images by group into 648 development and 114 test images. A second search, by correlation of small versions of the images with and without mirroring, found further lookalikes. We removed 18 development images that resemble a test image and kept 630 (355 benign, 164 malignant, 111 normal).
+
+We then checked the split against the 237 duplicate pairs published in \cite{busiletter}. In the first split 14 pairs crossed between development and test data and touched 7 test images; after the removal none does. The 114 test images show 91 different lesions, which we respect in the confidence intervals.
+
+\subsection{Models and Training}
+We fine-tuned EfficientNet-B0 \cite{efficientnet}, ResNet50 \cite{resnet}, DenseNet121 \cite{densenet} and Swin-T \cite{swin} from ImageNet weights, together with LesionEvidenceNet. All used the same recipe: 30 epochs, batch size 16, AdamW with weight decay 0.02, warm-up and cosine decay, class-weighted cross-entropy with label smoothing 0.05, geometric and intensity augmentation, and averaged weights. The number of epochs was fixed, so no fold selected its own best epoch.
+
+\begin{figure*}[t]\centering
+\resizebox{0.86\textwidth}{!}{\input{figures/lesionnet.tex}}
+\caption{LesionEvidenceNet. Dashed lines: the outline selects regions but receives no gradient from the classifier. The score of a class is the exact sum of the green parts and the starting point.}\label{fig:net}
+\end{figure*}
+
+\subsection{LesionEvidenceNet}
+Fig.~\ref{fig:net} shows the network. A ConvNeXt-Tiny backbone \cite{convnext} feeds a top-down decoder \cite{fpn} that predicts the lesion map $m$, trained with the expert masks by pixel-wise cross-entropy and Dice loss \cite{vnet}. The last two stages form a feature map $e$ with 256 channels. The map defines the inside region $r_\mathrm{in}=m$ and the ring $r_\mathrm{ring}=\max_{5\times5}(m)-m$. Features are averaged in each region,
+\begin{equation}
+v_r=\frac{\sum_x r(x)\,e(x)}{\sum_x r(x)+\varepsilon},
+\end{equation}
+and $v_\mathrm{all}$ is the plain average. The value $f$, the mean of the highest 0.5\% of $m$, tells how clearly a lesion was found. The score of class $c$ is
+\begin{equation}
+s_c=b_c+w_c^{\top}v_\mathrm{all}+u_c f+f\,w_c'^{\top}v_\mathrm{in}+f\,w_c''^{\top}v_\mathrm{ring},\label{eq:sum}
+\end{equation}
+where each region has its own layer normalisation. The five terms of (\ref{eq:sum}) are reported as they were used; no approximation is involved. If no lesion is found, the lesion terms vanish. The map is passed to the classifier without gradient, so that the classifier cannot bend the outline to its advantage. The terms explain the calculation, not a medical cause, and deep features inside a region also carry information from its surroundings.
+
+\subsection{Calibration and Weighted Vote}
+All choices used out-of-fold predictions of a grouped five-fold cross-validation on the development images. Seventeen images with a published duplicate in another fold were not scored, which leaves \cvn{} images. Each model $j$ received a temperature \cite{guo} and the weight
+\begin{equation}
+w_j\propto\log\frac{a_j}{1-a_j},
+\end{equation}
+where $a_j$ is its balanced accuracy. Each model votes for its most likely class, the class with the largest total weight wins, and the chance of the result is the weighted average of the calibrated probabilities. Temperatures and weights for a fold were computed on the other folds.
+
+\subsection{Result Rule}
+Let the limit be 70\%. The system shows \emph{malignant} if the vote is malignant with a chance of at least the limit. Otherwise, if any model votes for malignant, it shows \emph{inconclusive -- possible malignant}. Without a malignant vote it shows \emph{inconclusive} if the chance is below the limit or no class holds more than half of the weight, and \emph{benign} or \emph{normal} in the remaining cases. The rule was fixed before the final models were tested.
+
+\subsection{Explanations and Their Tests}
+For each model, Grad-CAM \cite{gradcam} or Grad-CAM++ \cite{gradcampp} was selected by the pointing game \cite{pointing} on out-of-fold images. The heatmap of the result is the weighted mean over the models that voted for it. We compare it with a map that always marks the centre. In a blur test, the area with at least \highlight{} of the maximum heat is blurred and the fall of the chance is compared with the fall after blurring the same shape elsewhere.
+
+\subsection{Evaluation}
+We report accuracy, macro-averaged precision, recall, F1 and ROC-AUC, and the sensitivity and specificity for malignant against the rest. Confidence intervals (95\%) come from 2,000 bootstrap samples in which copies of a lesion are drawn together. Systems are compared with the exact McNemar test \cite{mcnemar}. The test images had been scored for two earlier versions of our system. No setting was chosen on them, but they are not completely unseen, so we give cross-validation the same importance.
+
+\input{results}
+
+\section*{Research Use}
+The system is a research prototype. It is not a medical device and its output is not a diagnosis.
+
+\input{refs}
+\end{document}

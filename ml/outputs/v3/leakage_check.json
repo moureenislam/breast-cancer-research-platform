@@ -1,0 +1,233 @@
+{
+  "test_images": 114,
+  "test_images_with_lookalike": {
+    "0.99": 0,
+    "0.97": 3,
+    "0.95": 4,
+    "0.92": 4,
+    "0.9": 6
+  },
+  "removed_from_v3_training": [
+    "benign (108).png",
+    "benign (116).png",
+    "benign (119).png",
+    "benign (122).png",
+    "benign (126).png",
+    "benign (240).png",
+    "benign (366).png",
+    "malignant (128).png",
+    "malignant (142).png",
+    "malignant (151).png",
+    "malignant (152).png",
+    "malignant (3).png",
+    "malignant (4).png",
+    "malignant (5).png",
+    "malignant (6).png",
+    "malignant (82).png",
+    "malignant (86).png",
+    "normal (9).png"
+  ],
+  "median_best": 0.8114744424819946,
+  "pairs": [
+    {
+      "test": "malignant (8).png",
+      "development": "malignant (6).png",
+      "correlation": 0.973
+    },
+    {
+      "test": "malignant (9).png",
+      "development": "malignant (6).png",
+      "correlation": 0.972
+    },
+    {
+      "test": "malignant (7).png",
+      "development": "malignant (6).png",
+      "correlation": 0.971
+    },
+    {
+      "test": "benign (114).png",
+      "development": "benign (108).png",
+      "correlation": 0.958
+    },
+    {
+      "test": "benign (90).png",
+      "development": "malignant (6).png",
+      "correlation": 0.908
+    },
+    {
+      "test": "malignant (149).png",
+      "development": "malignant (6).png",
+      "correlation": 0.901
+    },
+    {
+      "test": "malignant (129).png",
+      "development": "malignant (128).png",
+      "correlation": 0.892
+    },
+    {
+      "test": "malignant (89).png",
+      "development": "malignant (82).png",
+      "correlation": 0.891
+    },
+    {
+      "test": "malignant (159).png",
+      "development": "malignant (142).png",
+      "correlation": 0.887
+    },
+    {
+      "test": "malignant (75).png",
+      "development": "malignant (82).png",
+      "correlation": 0.886
+    },
+    {
+      "test": "malignant (41).png",
+      "development": "malignant (82).png",
+      "correlation": 0.884
+    },
+    {
+      "test": "normal (10).png",
+      "development": "malignant (201).png",
+      "correlation": 0.882
+    },
+    {
+      "test": "benign (138).png",
+      "development": "normal (105).png",
+      "correlation": 0.88
+    },
+    {
+      "test": "malignant (62).png",
+      "development": "malignant (82).png",
+      "correlation": 0.88
+    },
+    {
+      "test": "benign (125).png",
+      "development": "benign (126).png",
+      "correlation": 0.879
+    },
+    {
+      "test": "benign (60).png",
+      "development": "malignant (82).png",
+      "correlation": 0.875
+    },
+    {
+      "test": "malignant (22).png",
+      "development": "malignant (130).png",
+      "correlation": 0.873
+    },
+    {
+      "test": "benign (202).png",
+      "development": "normal (105).png",
+      "correlation": 0.872
+    },
+    {
+      "test": "malignant (23).png",
+      "development": "malignant (142).png",
+      "correlation": 0.869
+    },
+    {
+      "test": "benign (93).png",
+      "development": "normal (15).png",
+      "correlation": 0.868
+    },
+    {
+      "test": "normal (44).png",
+      "development": "normal (22).png",
+      "correlation": 0.868
+    },
+    {
+      "test": "benign (301).png",
+      "development": "normal (105).png",
+      "correlation": 0.868
+    },
+    {
+      "test": "benign (372).png",
+      "development": "benign (366).png",
+      "correlation": 0.867
+    },
+    {
+      "test": "normal (47).png",
+      "development": "normal (22).png",
+      "correlation": 0.866
+    },
+    {
+      "test": "malignant (150).png",
+      "development": "malignant (177).png",
+      "correlation": 0.866
+    },
+    {
+      "test": "normal (61).png",
+      "development": "normal (125).png",
+      "correlation": 0.864
+    },
+    {
+      "test": "normal (41).png",
+      "development": "normal (22).png",
+      "correlation": 0.862
+    },
+    {
+      "test": "malignant (48).png",
+      "development": "normal (105).png",
+      "correlation": 0.861
+    },
+    {
+      "test": "malignant (43).png",
+      "development": "malignant (82).png",
+      "correlation": 0.858
+    },
+    {
+      "test": "benign (224).png",
+      "development": "benign (211).png",
+      "correlation": 0.857
+    },
+    {
+      "test": "benign (304).png",
+      "development": "benign (254).png",
+      "correlation": 0.851
+    },
+    {
+      "test": "malignant (127).png",
+      "development": "malignant (71).png",
+      "correlation": 0.851
+    },
+    {
+      "test": "benign (238).png",
+      "development": "benign (240).png",
+      "correlation": 0.851
+    },
+    {
+      "test": "malignant (85).png",
+      "development": "malignant (86).png",
+      "correlation": 0.851
+    },
+    {
+      "test": "benign (300).png",
+      "development": "benign (240).png",
+      "correlation": 0.85
+    },
+    {
+      "test": "malignant (139).png",
+      "development": "malignant (186).png",
+      "correlation": 0.849
+    },
+    {
+      "test": "malignant (70).png",
+      "development": "malignant (69).png",
+      "correlation": 0.849
+    },
+    {
+      "test": "benign (336).png",
+      "development": "normal (15).png",
+      "correlation": 0.847
+    },
+    {
+      "test": "benign (120).png",
+      "development": "malignant (3).png",
+      "correlation": 0.846
+    },
+    {
+      "test": "normal (89).png",
+      "development": "malignant (151).png",
+      "correlation": 0.844
+    }
+  ]
+}

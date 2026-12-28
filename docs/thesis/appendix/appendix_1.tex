@@ -1,0 +1,42 @@
+\chapter*{Appendix A: Implemented API Endpoint Summary}
+\addcontentsline{toc}{chapter}{Appendix A: Implemented API Endpoint Summary}
+\small
+\begin{longtable}{L{0.23\textwidth} L{0.46\textwidth} L{0.22\textwidth}}
+\toprule
+Method & Endpoint & Purpose \\
+\midrule\endfirsthead
+\toprule Method & Endpoint & Purpose \\
+\midrule\endhead
+POST & /api/auth/register & Researcher registration \\
+POST & /api/auth/login & Login and access token \\
+POST & /api/auth/logout & Logout / token revocation \\
+GET & /api/auth/me & Current user \\
+PATCH & /api/auth/profile & Update profile \\
+POST & /api/auth/password & Change password \\
+GET & /api/dashboard/summary & Dashboard totals/activity \\
+GET & /api/model/contract & Model contract and test results \\
+GET/POST & /api/patients & List/create patients \\
+GET/PATCH/DELETE & /api/patients/\{patient\_id\} & Patient detail/update/delete \\
+GET & /api/patients/\{patient\_id\}/history & Studies, predictions, reports \\
+GET & /api/patients/\{patient\_id\}/comparison & Compare two analyses \\
+POST & /api/patients/\{patient\_id\}/studies & Upload an image or document \\
+PATCH & /api/studies/\{study\_id\} & Change scan date or side \\
+GET & /api/studies/\{study\_id\}/image & Uploaded image \\
+POST & /api/analyses & Analyse an image with all models \\
+GET & /api/predictions & Prediction history \\
+GET & /api/predictions/export.csv & Export the list \\
+GET & /api/predictions/\{prediction\_id\} & Prediction detail \\
+PUT & /api/predictions/\{prediction\_id\}/review & Save an expert opinion \\
+POST & /api/predictions/\{prediction\_id\}/chat & Question about a result \\
+GET & /api/predictions/\{prediction\_id\}/explanation & Saved explanation images \\
+POST & /api/predictions/\{prediction\_id\}/reports & Generate PDF report \\
+GET & /api/reports & List reports \\
+GET & /api/reports/\{report\_id\}/download & Download report \\
+GET & /api/references & Labelled reference images \\
+GET & /api/references/\{reference\_id\}/image & One reference image \\
+GET & /api/admin/users & List of accounts \\
+PATCH & /api/admin/users/\{user\_id\} & Change role or status \\
+GET & /api/admin/audit-logs & Audit events \\
+GET & /api/health & App/database/model status \\
+\bottomrule
+\end{longtable}

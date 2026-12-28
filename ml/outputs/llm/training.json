@@ -1,0 +1,84 @@
+{
+ "settings": {
+  "base": "Qwen/Qwen3-1.7B",
+  "revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "learning_rate": 0.0001,
+  "weight_decay": 0.01,
+  "epochs": 2,
+  "batch": 4,
+  "accumulate": 4,
+  "warmup": 0.05,
+  "seed": 42
+ },
+ "training_examples": 2394,
+ "validation_examples": 126,
+ "trainable_values": 17432576,
+ "minutes": 20.1,
+ "log": [
+  {
+   "step": 0,
+   "validation_loss": 5.543458320200443
+  },
+  {
+   "step": 25,
+   "training_loss": 2.616924905180931
+  },
+  {
+   "step": 50,
+   "training_loss": 0.7348082394897938
+  },
+  {
+   "step": 75,
+   "training_loss": 0.2778801874816418
+  },
+  {
+   "step": 100,
+   "training_loss": 0.10934692435897887
+  },
+  {
+   "step": 125,
+   "training_loss": 0.07966913256794214
+  },
+  {
+   "step": 150,
+   "training_loss": 0.051913847123752487
+  },
+  {
+   "step": 150,
+   "epoch": 1,
+   "validation_loss": 0.058561602199915797
+  },
+  {
+   "step": 175,
+   "training_loss": 0.03728659947984852
+  },
+  {
+   "step": 200,
+   "training_loss": 0.02994716599350795
+  },
+  {
+   "step": 225,
+   "training_loss": 0.028055179198272526
+  },
+  {
+   "step": 250,
+   "training_loss": 0.0325985267793294
+  },
+  {
+   "step": 275,
+   "training_loss": 0.033202202417887745
+  },
+  {
+   "step": 300,
+   "training_loss": 0.029139954119337477
+  },
+  {
+   "step": 300,
+   "epoch": 2,
+   "validation_loss": 0.041446190887654666
+  }
+ ]
+}

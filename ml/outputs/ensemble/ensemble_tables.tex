@@ -1,0 +1,31 @@
+\begin{table}[htbp]
+\centering
+\caption{The three models and their majority vote on the test set (114 images).}
+\label{tab:ensemble}
+\begin{tabular}{lccccccc}
+\hline
+Model & Accuracy & Precision & Recall & F1 & Specificity & ROC-AUC & Malignant sens. \\
+\hline
+EfficientNet-B0 & 0.772 & 0.746 & 0.818 & 0.766 & 0.890 & 0.953 & 0.867 \\
+ResNet50 & 0.807 & 0.776 & 0.838 & 0.795 & 0.904 & 0.931 & 0.867 \\
+DenseNet121 & 0.798 & 0.789 & 0.789 & 0.776 & 0.893 & 0.961 & 0.967 \\
+\hline
+Majority vote (2 of 3) & 0.781 & 0.751 & 0.817 & 0.773 & 0.888 & 0.964 & 0.900 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Per-class test results of the majority vote. Accuracy 0.781 (95\% CI 0.702--0.851), macro F1 0.773 (95\% CI 0.684--0.848).}
+\label{tab:ensemble-per-class}
+\begin{tabular}{lcccccc}
+\hline
+Class & Precision & Recall & Specificity & F1 & ROC-AUC & Images \\
+\hline
+Normal & 0.640 & 0.842 & 0.905 & 0.727 & 0.983 & 19 \\
+Benign & 0.885 & 0.708 & 0.878 & 0.786 & 0.936 & 65 \\
+Malignant & 0.730 & 0.900 & 0.881 & 0.806 & 0.973 & 30 \\
+\hline
+\end{tabular}
+\end{table}

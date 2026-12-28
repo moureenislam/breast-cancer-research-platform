@@ -1,0 +1,23 @@
+\begin{tikzpicture}[>=Latex, b/.style={draw=black!55, fill=blue!5, rounded corners=2pt, align=center, font=\scriptsize, inner sep=3pt, minimum height=9mm, text width=22mm},
+  e/.style={b, fill=teal!12, text width=25mm, minimum height=7mm}, g/.style={b, fill=orange!13}]
+\node[b, text width=16mm] (x) at (0,0) {Ultrasound image};
+\node[b] (bb) at (2.7,0) {ConvNeXt-Tiny backbone\\(4 stages)};
+\node[g] (dec) at (5.8,1.9) {Decoder\\(top-down, 4 levels)};
+\node[g] (mask) at (8.9,1.9) {Lesion outline $m$};
+\node[b] (emb) at (5.8,-1.2) {Feature map\\stages 3 and 4};
+\node[e] (w) at (9.1,-3.0) {whole image};
+\node[e] (f) at (9.1,0.55) {lesion found $f$};
+\node[e] (i) at (9.1,-0.55) {inside $\times f$};
+\node[e] (r) at (9.1,-1.65) {surrounding ring $\times f$};
+\node[draw, circle, inner sep=2pt, font=\large] (sum) at (11.6,-1.1) {$+$};
+\node[b, text width=17mm] (out) at (13.4,-1.1) {Score of each class};
+\node[font=\scriptsize] (bias) at (11.6,-2.6) {starting point $b$};
+\draw[->] (x) -- (bb); \draw[->] (bb) |- (dec); \draw[->] (dec) -- (mask); \draw[->] (bb) |- (emb);
+\draw[->, dashed] (mask.east) -- ++(0.35,0) |- (f.east);
+\draw[->, dashed] (mask.south west) ++(0.2,0) -- ++(0,-0.4) -| (7.45,-0.45) -- (i.west |- 0,-0.45);
+\draw[->, dashed] (7.45,-0.45) |- (r.west |- 0,-1.52);
+\draw[->] (emb.east) -- ++(0.35,0) |- (i.west |- 0,-0.68); \draw[->] (emb.east) -- ++(0.35,0) |- (r.west |- 0,-1.75); \draw[->] (emb.east) -- ++(0.35,0) |- (w);
+\foreach \n in {i,r,w} \draw[->] (\n.east) -- (sum);
+\draw[->] (f.south east) -- (sum);
+\draw[->] (bias) -- (sum); \draw[->] (sum) -- (out);
+\end{tikzpicture}

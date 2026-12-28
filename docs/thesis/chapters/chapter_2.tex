@@ -1,0 +1,110 @@
+This chapter introduces the basic ideas, reviews twenty-seven studies and several existing digital tools, and derives the research gap.
+
+\section{Preliminaries}
+\subsection{Breast Ultrasound}
+An ultrasound probe sends sound waves into the tissue and records the echoes. In a B-mode image, bright points are strong echoes and dark areas return little sound. A cyst appears black because fluid gives no echo. A solid mass appears grey or dark grey. Physicians describe a mass with the terms of the ACR BI-RADS atlas \cite{birads}: shape, orientation, margin, echo pattern and the features behind the mass. An oval mass with a smooth margin that is wider than tall is usually benign. An irregular mass with a spiky or unclear margin, taller than wide and with a dark shadow behind it, is more suspicious. These are rules with exceptions, and different readers can judge the same image differently.
+
+\subsection{Convolutional Networks, Transformers and Transfer Learning}
+A convolutional neural network (CNN) learns small filters that react to edges, textures and later to larger structures. ResNet \cite{resnet} adds shortcuts that make very deep networks trainable, DenseNet \cite{densenet} connects each layer with all earlier ones, and EfficientNet \cite{efficientnet} balances depth, width and image size. ConvNeXt \cite{convnext} is a newer CNN that adopts design ideas from transformers. A vision transformer divides the image into patches and lets the patches exchange information by attention. The Swin Transformer \cite{swin} does this inside windows that shift from layer to layer, so it can combine details with the wider context.
+
+All these networks need many images. Medical datasets are small, so the networks start from weights learned on ImageNet and are then fine-tuned. This is called transfer learning.
+
+\subsection{Explainable Artificial Intelligence}
+Explanations can be \emph{post-hoc}, which means computed for a finished model, or \emph{intrinsic}, which means part of the model itself. Grad-CAM \cite{gradcam} multiplies the last feature maps by the average gradient of the class score and shows the result as a heatmap. Grad-CAM++ \cite{gradcampp} weights the gradients per position. SHAP and LIME assign a contribution to each input and are common for tables of features. Post-hoc methods can be used with almost any network, but they are approximations. An intrinsic explanation shows what the model really computed, but it needs a special architecture.
+
+\subsection{Combining Models}
+Several models rarely make exactly the same mistakes, so their combination is often better than a single model. In a majority vote each model has one voice. In a weighted vote better models count more. The probabilities of a deep network are often too high; temperature scaling \cite{guo} corrects them with one number per model, which matters when a limit such as 70\% is applied to them.
+
+\section{Review of Existing Research}
+\subsection{Breast Ultrasound: Data and Joint Models}
+\textbf{Al-Dhabyani et al. (2020)} \cite{busi} published the BUSI dataset: 780 ultrasound images of 600 women, labelled normal, benign or malignant, with outlines of the lesions. It has become the most used public dataset for this task and is the basis of this thesis.
+
+\textbf{Paw\l{}owska et al. (2023)} \cite{busiletter} examined BUSI picture by picture. They found many copies of the same lesion, some with contradictory labels, 70 pictures that show the axilla instead of the breast, and many pictures with text or measuring marks. After their cleaning at most 529 images remain. They warn that a random split places copies in both training and test data and makes the results look better than they are. We used their published list to check our own split.
+
+\textbf{Jabeen et al. (2022)} \cite{ref11} enlarged the BUSI training data by rotation and flipping, extracted features with a fine-tuned DarkNet-53, selected features with two optimisation algorithms and fused them. They report 99.1\% accuracy.
+
+\textbf{Cui et al. (2022)} \cite{fmrnet} proposed FMRNet, which fuses features of the tumour region and of the region around it for classification and does not need outlines at test time. The study shows that the tissue around a tumour carries useful information. The regions are combined by learned fusion modules, so the share of each region in the final score is not directly visible.
+
+\textbf{Xu et al. (2023)} \cite{rmtl} presented RMTL-Net, which segments and classifies breast ultrasound images together. A regional attention module, guided by the predicted probability maps, treats the tumour, the area around it and the background separately.
+
+\textbf{Lu et al. (2025)} \cite{mtloca} described MTL-OCA, a multi-task network that uses object-contextual attention for segmentation and features from the predicted masks for classification. In cross-validation it was better than the methods it was compared with.
+
+\textbf{Bunnell et al. (2024)} \cite{cbm} built a concept bottleneck model for lesion detection in breast ultrasound. The network first predicts BI-RADS terms and derives the cancer decision from them, so that a physician can inspect and correct the intermediate step. This needs training data with BI-RADS annotations, which BUSI does not have.
+
+\textbf{Al-Tam et al. (2026)} \cite{vitens} combined the transformers ViT and DeiT with visual explanations. They report 94.27\% accuracy for the three classes and 96.92\% for two classes on BUSI. The study shows that transformers suit this task.
+
+\textbf{Fan et al. (2026)} \cite{ref16} studied how the Segment Anything Model can be used to outline breast nodules. Weights from medical images and a fixed prompt box gave the best outlines, while small nodules remained difficult.
+
+\subsection{Explainable Models for Breast Cancer}
+\textbf{Rhagini and Thilagamani (2025)} \cite{ref7} joined attention, Grad-CAM and SHAP in a one-dimensional CNN for the Wisconsin breast cancer dataset. SHAP values are fed back into the attention during training. The authors report 99.6\% accuracy and an AUC of 0.998. The data are tables of cell measurements, not images.
+
+\textbf{Islam et al. (2024)} \cite{ref8} used data of 500 patients of Dhaka Medical College Hospital and compared five machine learning methods. XGBoost was best, with 97\% accuracy, and SHAP showed which measurements mattered. The study is important because it uses local patients.
+
+\textbf{Liu et al. (2024)} \cite{ref18} proposed DALAResNet50 with a light attention module for unbalanced data, together with a Grad-CAM variant that uses a dynamic threshold to give cleaner heatmaps. It was tested on histopathology and mammography images.
+
+\textbf{Krishna et al. (2023)} \cite{ref21} trained a network with an attention branch on the BreakHis histopathology data and reached 98.7\% accuracy at 200$\times$ magnification. The attention maps were compared with the marks of a pathologist, which few studies do.
+
+\textbf{Ghasemi et al. (2024)} \cite{ref17} reviewed 30 studies on XAI in breast cancer. SHAP was the most frequent method overall, and CAM methods were the most frequent for images. Most studies did not validate their explanations with medical staff.
+
+\textbf{Gurmessa and Jimma (2024)} \cite{ref20} reviewed explainable learning for mammography and ultrasound. Only 14 of 646 papers met their criteria. Heatmaps were the usual form of explanation, small and unbalanced data were the usual weakness, and the trust of physicians was hardly examined.
+
+\textbf{Abdullakutty et al. (2024)} \cite{ref19} surveyed explainable methods that combine histopathology with other data and called for common standards to evaluate explanations.
+
+\subsection{Deep Learning for Other Breast Images}
+\textbf{Hamed et al. (2020)} \cite{ref9} surveyed deep learning for the detection and classification of masses and described the move from classical CNNs to one-step detectors such as YOLO and RetinaNet.
+
+\textbf{Sharma and Mehra (2020)} \cite{ref10} compared hand-made features with pretrained networks for multi-class histopathology images. The features of pretrained networks together with a support vector machine were better.
+
+\textbf{Saber et al. (2021)} \cite{ref23} applied transfer learning with several networks to mammograms. VGG16 was the best, with 98.96\% accuracy, 97.83\% sensitivity and 99.13\% specificity.
+
+\textbf{Ahmad et al. (2024)} \cite{ref24} built a chain of a YOLO-V7 detector, a segmentation network and a modified AlexNet for mammograms and report 99.16\% accuracy.
+
+\textbf{To et al. (2023)} \cite{ref26} classified ultraviolet fluorescence images of tissue removed during surgery. A pretrained ResNet50 describes small patches, XGBoost classifies them, and Grad-CAM++ weights the regions.
+
+\textbf{Abdollahi et al. (2022)} \cite{ref29} compared networks for the detection of metastases in lymph node images. Fine-tuned VGG16 performed best, and transfer learning was usually better than training from the start.
+
+\textbf{Khan et al. (2025)} \cite{ref30} proposed PRMS-Net for thermal images, a combination of residual networks and a support vector machine, and report 99.63\% accuracy.
+
+\textbf{Sharmin et al. (2023)} \cite{ref31} combined features from ResNet50V2 with LightGBM for invasive ductal carcinoma in histopathology images and reached 95\% accuracy.
+
+\subsection{Broader Context}
+\textbf{Khan et al. (2025)} \cite{ref14} reviewed imaging, biomarkers, biosensors and wearable devices for breast cancer. Ultrasound is described as a useful complement when mammography is less sensitive, for example in dense breasts.
+
+\textbf{Zhang et al. (2025)} \cite{ref28} combined seven kinds of patient data to predict the recurrence of breast cancer. The combination was better than any single source.
+
+\textbf{Liu et al. (2026)} \cite{ref15} described an antibody with a switchable dye that lights up in HER2-positive tumours and could help during surgery.
+
+\textbf{McKinney et al. (2020)} \cite{ref33} evaluated an AI system for screening mammography on data from two countries. It reduced false positives and false negatives compared with the original readings. The study is a model for careful evaluation on independent data.
+
+\begin{table}[H]\centering\small
+\caption{Studies most closely related to this thesis.}\label{tab:related}
+\begin{tabularx}{\textwidth}{L{0.21\textwidth} L{0.2\textwidth} X}
+\toprule
+Study & Approach & Relation to our work \\
+\midrule
+FMRNet \cite{fmrnet} & Fused tumour regions & Uses the surrounding tissue; combined by learned fusion \\
+RMTL-Net \cite{rmtl} & Segmentation and classification with regional attention & Uses the predicted regions; combined by attention \\
+MTL-OCA \cite{mtloca} & Segmentation and classification & Joint training of both tasks \\
+Concept bottleneck \cite{cbm} & BI-RADS terms as an intermediate step & Intrinsic explanation; needs BI-RADS labels \\
+ViT + DeiT \cite{vitens} & Ensemble of transformers & Transformers on BUSI with post-hoc explanations \\
+This thesis & CNNs, Swin-T and LesionEvidenceNet in a weighted vote & Exact additive evidence, status for possible malignancy, web platform \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Existing Software and Web Platforms}
+\textbf{BreastCancer.org} \cite{ref32} is a non-profit website with information and a community for patients. It does not analyse images. The \textbf{National Cancer Institute} offers a public risk calculator based on the Gail model, which uses age and family history but no images. \textbf{iBreastExam} is a hand-held device that measures the stiffness of the tissue by touch sensors; it is meant for regions without imaging equipment. \textbf{CancerAid} is a mobile application in which patients record symptoms and treatment. \textbf{Tempus} analyses genomic and clinical data for oncologists and depends on the infrastructure of large hospitals. Commercial AI products for screening mammography, such as Transpara, Mia and Lunit INSIGHT, support radiologists but are paid products for a different kind of image.
+
+Research prototypes often place a classifier behind a simple web page. They show that this is technically possible, but they usually lack patient records, history, comparison over time, reports, or a statement about when the result should not be trusted.
+
+\section{Summary and Research Gap}
+The literature supports four statements. Pretrained networks work well with small medical datasets. Transformers and CNNs are both suitable for breast ultrasound. The area around a tumour contains information. Explanations are frequently shown but rarely tested.
+
+It also leaves gaps:
+\begin{enumerate}[leftmargin=2em]
+\item Existing models that use the lesion and its surroundings combine them by learned fusion or attention. We found no breast ultrasound model whose class score is an \emph{exact sum} of the contributions of the lesion, its surroundings and the whole image. We make this statement for the literature we searched; a similar design may exist elsewhere.
+\item Many results on BUSI were obtained without a statement about duplicate pictures, so they are difficult to compare.
+\item Few systems tell the user when a result is not conclusive or when one of several models disagrees in the dangerous direction.
+\item We found no open platform that joins ultrasound classification, tested explanations, patient records, comparison over time and expert review.
+\end{enumerate}
+The following chapters describe how this thesis addresses these gaps.

@@ -1,0 +1,40 @@
+backend/.env
+**/__pycache__/
+backend/var/
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+.venv/
+
+# Dataset (download from Kaggle; never commit patient images)
+ml/data/
+# Intermediate checkpoints; the published model lives in backend/model/
+ml/outputs/models/*.pt
+ml/outputs/eval/*.npy
+# Reference library made from dataset images
+ml/outputs/ensemble/reference/
+backend/reference/
+
+# Old copies and tool folders
+.venv-old-pc/
+**/node_modules/
+**/node_modules-old-pc/
+**/.vite/
+**/.pytest_cache/
+# Secrets under any name (the .example files are meant to be shared)
+.env
+.env.*
+!.env.example
+# Large files: GitHub refuses files over 100 MB, so trained models are attached to a release instead
+*.pt
+*.safetensors
+*.gguf
+*.npz
+*.zip
+# Made from dataset images, or only useful on the training PC
+ml/outputs/v3/reference/
+ml/outputs/backup_before_retrain_20261224/
+ml/outputs/logs/
+ml/outputs/eval/*.npy
+ml/outputs/llm/first-training/
+ml/outputs/llm/train-messages.txt

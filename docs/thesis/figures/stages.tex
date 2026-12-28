@@ -1,0 +1,9 @@
+\begin{tikzpicture}[font=\footnotesize,
+  stage/.style={draw=black!60,rounded corners=2pt,align=left,text width=39mm,inner sep=5pt,minimum height=31mm,anchor=north},
+  arr/.style={-{Stealth[length=2mm]},thick}]
+\node[stage,fill=blue!5] (a) at (0,0) {\textbf{P1 -- Proposal}\\[2pt] Topic and background\\ Literature review\\ Problem and objectives\\ Choice of the dataset\\ Method and design};
+\node[stage,fill=teal!10] (b) at (4.9,0) {\textbf{P2 -- Progress}\\[2pt] Data preparation\\ Training of the first models\\ Heatmaps\\ First web platform\\ First evaluation};
+\node[stage,fill=orange!12] (c) at (9.8,0) {\textbf{P3 -- Defence}\\[2pt] Transformer and own model\\ Weighted vote, result rule\\ Comparison, review, questions\\ Tests of the whole system\\ Thesis and paper};
+\draw[arr] (a) -- (b);
+\draw[arr] (b) -- (c);
+\end{tikzpicture}

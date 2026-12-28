@@ -1,0 +1,4 @@
+model,selected,val_macro_f1,test_accuracy,test_balanced_accuracy,test_macro_precision,test_macro_recall,test_macro_f1,test_macro_specificity,test_macro_auc,malignant_sensitivity,malignant_specificity,ece,predict_ms_mean,train_minutes
+efficientnet_b0,True,0.8618,0.7719,0.8179,0.7463,0.8179,0.7662,0.8896,0.9530,0.8667,0.8452,0.0650,11.4,2.1
+resnet50,False,0.8596,0.8070,0.8384,0.7757,0.8384,0.7952,0.9036,0.9312,0.8667,0.9286,0.0871,19.7,3.7
+densenet121,False,0.8497,0.7982,0.7892,0.7891,0.7892,0.7756,0.8931,0.9612,0.9667,0.8333,0.1102,26.3,5.3

@@ -1,0 +1,19 @@
+{
+  "source": "Pawlowska, Karwat, Zolek, Data in Brief 48 (2023) 109247, doi 10.1016/j.dib.2023.109247, Appendix B, CC BY 4.0. Numbers changed to BUSI file names.",
+  "published_pairs": 237,
+  "pairs_across_test_and_development_in_v2": 14,
+  "test_images_affected_in_v2": [
+    "benign (114).png",
+    "benign (125).png",
+    "malignant (129).png",
+    "malignant (7).png",
+    "malignant (8).png",
+    "malignant (85).png",
+    "malignant (9).png"
+  ],
+  "pairs_across_test_and_development_in_v3": 0,
+  "development_images_not_scored_in_cross_validation": 17,
+  "test_images": 114,
+  "different_lesions_in_test": 91,
+  "axilla_images_in_test": 11
+}

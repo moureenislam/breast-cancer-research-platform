@@ -1,0 +1,1025 @@
+{
+"source": "Pawlowska, Karwat, Zolek, Data in Brief 48 (2023) 109247, doi 10.1016/j.dib.2023.109247, Appendix B, CC BY 4.0. Numbers changed to BUSI file names.",
+"same_lesion_pairs": [
+[
+"benign (1).png",
+"benign (318).png"
+],
+[
+"benign (2).png",
+"benign (319).png"
+],
+[
+"benign (3).png",
+"benign (320).png"
+],
+[
+"benign (4).png",
+"benign (321).png"
+],
+[
+"benign (5).png",
+"benign (322).png"
+],
+[
+"benign (6).png",
+"benign (323).png"
+],
+[
+"benign (7).png",
+"benign (324).png"
+],
+[
+"benign (8).png",
+"benign (325).png"
+],
+[
+"benign (9).png",
+"benign (326).png"
+],
+[
+"benign (10).png",
+"benign (327).png"
+],
+[
+"benign (11).png",
+"benign (328).png"
+],
+[
+"benign (12).png",
+"benign (329).png"
+],
+[
+"benign (13).png",
+"benign (330).png"
+],
+[
+"benign (14).png",
+"benign (331).png"
+],
+[
+"benign (15).png",
+"benign (332).png"
+],
+[
+"benign (16).png",
+"benign (151).png"
+],
+[
+"benign (17).png",
+"benign (425).png"
+],
+[
+"benign (18).png",
+"benign (152).png"
+],
+[
+"benign (19).png",
+"benign (150).png"
+],
+[
+"benign (21).png",
+"benign (154).png"
+],
+[
+"benign (25).png",
+"benign (153).png"
+],
+[
+"benign (30).png",
+"benign (128).png"
+],
+[
+"benign (33).png",
+"benign (130).png"
+],
+[
+"benign (35).png",
+"benign (177).png"
+],
+[
+"benign (37).png",
+"benign (127).png"
+],
+[
+"benign (38).png",
+"benign (132).png"
+],
+[
+"benign (42).png",
+"benign (131).png"
+],
+[
+"benign (42).png",
+"malignant (51).png"
+],
+[
+"benign (44).png",
+"benign (129).png"
+],
+[
+"benign (50).png",
+"benign (136).png"
+],
+[
+"benign (51).png",
+"benign (133).png"
+],
+[
+"benign (52).png",
+"benign (134).png"
+],
+[
+"benign (58).png",
+"benign (135).png"
+],
+[
+"benign (60).png",
+"benign (138).png"
+],
+[
+"benign (61).png",
+"benign (94).png"
+],
+[
+"benign (62).png",
+"benign (140).png"
+],
+[
+"benign (64).png",
+"benign (141).png"
+],
+[
+"benign (65).png",
+"benign (99).png"
+],
+[
+"benign (65).png",
+"benign (139).png"
+],
+[
+"benign (65).png",
+"benign (157).png"
+],
+[
+"benign (81).png",
+"benign (197).png"
+],
+[
+"benign (85).png",
+"benign (164).png"
+],
+[
+"benign (85).png",
+"malignant (52).png"
+],
+[
+"benign (86).png",
+"benign (163).png"
+],
+[
+"benign (94).png",
+"benign (108).png"
+],
+[
+"benign (96).png",
+"benign (155).png"
+],
+[
+"benign (99).png",
+"benign (139).png"
+],
+[
+"benign (99).png",
+"benign (157).png"
+],
+[
+"benign (105).png",
+"benign (156).png"
+],
+[
+"benign (108).png",
+"benign (114).png"
+],
+[
+"benign (110).png",
+"benign (158).png"
+],
+[
+"benign (114).png",
+"benign (116).png"
+],
+[
+"benign (116).png",
+"benign (119).png"
+],
+[
+"benign (119).png",
+"benign (122).png"
+],
+[
+"benign (125).png",
+"benign (126).png"
+],
+[
+"benign (131).png",
+"malignant (51).png"
+],
+[
+"benign (139).png",
+"benign (157).png"
+],
+[
+"benign (164).png",
+"malignant (52).png"
+],
+[
+"benign (199).png",
+"benign (248).png"
+],
+[
+"benign (200).png",
+"benign (274).png"
+],
+[
+"benign (200).png",
+"benign (290).png"
+],
+[
+"benign (201).png",
+"benign (302).png"
+],
+[
+"benign (202).png",
+"benign (301).png"
+],
+[
+"benign (203).png",
+"benign (273).png"
+],
+[
+"benign (203).png",
+"benign (289).png"
+],
+[
+"benign (204).png",
+"benign (249).png"
+],
+[
+"benign (204).png",
+"benign (282).png"
+],
+[
+"benign (205).png",
+"benign (262).png"
+],
+[
+"benign (206).png",
+"benign (303).png"
+],
+[
+"benign (207).png",
+"benign (256).png"
+],
+[
+"benign (208).png",
+"benign (291).png"
+],
+[
+"benign (209).png",
+"benign (275).png"
+],
+[
+"benign (209).png",
+"benign (297).png"
+],
+[
+"benign (210).png",
+"benign (298).png"
+],
+[
+"benign (211).png",
+"benign (254).png"
+],
+[
+"benign (213).png",
+"benign (253).png"
+],
+[
+"benign (214).png",
+"benign (260).png"
+],
+[
+"benign (214).png",
+"benign (281).png"
+],
+[
+"benign (215).png",
+"benign (270).png"
+],
+[
+"benign (216).png",
+"benign (265).png"
+],
+[
+"benign (217).png",
+"benign (268).png"
+],
+[
+"benign (218).png",
+"benign (296).png"
+],
+[
+"benign (219).png",
+"benign (272).png"
+],
+[
+"benign (220).png",
+"benign (271).png"
+],
+[
+"benign (221).png",
+"benign (246).png"
+],
+[
+"benign (222).png",
+"benign (267).png"
+],
+[
+"benign (223).png",
+"benign (257).png"
+],
+[
+"benign (224).png",
+"benign (304).png"
+],
+[
+"benign (225).png",
+"benign (292).png"
+],
+[
+"benign (225).png",
+"benign (293).png"
+],
+[
+"benign (226).png",
+"benign (263).png"
+],
+[
+"benign (226).png",
+"benign (278).png"
+],
+[
+"benign (227).png",
+"benign (250).png"
+],
+[
+"benign (228).png",
+"benign (306).png"
+],
+[
+"benign (229).png",
+"benign (259).png"
+],
+[
+"benign (229).png",
+"benign (280).png"
+],
+[
+"benign (230).png",
+"benign (252).png"
+],
+[
+"benign (231).png",
+"benign (295).png"
+],
+[
+"benign (232).png",
+"benign (276).png"
+],
+[
+"benign (232).png",
+"benign (287).png"
+],
+[
+"benign (233).png",
+"benign (299).png"
+],
+[
+"benign (234).png",
+"benign (261).png"
+],
+[
+"benign (235).png",
+"benign (294).png"
+],
+[
+"benign (236).png",
+"benign (247).png"
+],
+[
+"benign (237).png",
+"benign (264).png"
+],
+[
+"benign (238).png",
+"benign (300).png"
+],
+[
+"benign (239).png",
+"benign (258).png"
+],
+[
+"benign (240).png",
+"benign (255).png"
+],
+[
+"benign (240).png",
+"benign (277).png"
+],
+[
+"benign (241).png",
+"benign (266).png"
+],
+[
+"benign (241).png",
+"benign (279).png"
+],
+[
+"benign (242).png",
+"benign (288).png"
+],
+[
+"benign (244).png",
+"benign (251).png"
+],
+[
+"benign (245).png",
+"benign (305).png"
+],
+[
+"benign (249).png",
+"benign (282).png"
+],
+[
+"benign (255).png",
+"benign (277).png"
+],
+[
+"benign (259).png",
+"benign (280).png"
+],
+[
+"benign (260).png",
+"benign (281).png"
+],
+[
+"benign (263).png",
+"benign (278).png"
+],
+[
+"benign (266).png",
+"benign (279).png"
+],
+[
+"benign (269).png",
+"normal (1).png"
+],
+[
+"benign (273).png",
+"benign (289).png"
+],
+[
+"benign (274).png",
+"benign (290).png"
+],
+[
+"benign (275).png",
+"benign (297).png"
+],
+[
+"benign (276).png",
+"benign (287).png"
+],
+[
+"benign (284).png",
+"benign (285).png"
+],
+[
+"benign (292).png",
+"benign (293).png"
+],
+[
+"benign (307).png",
+"benign (419).png"
+],
+[
+"benign (308).png",
+"benign (424).png"
+],
+[
+"benign (309).png",
+"benign (422).png"
+],
+[
+"benign (310).png",
+"benign (423).png"
+],
+[
+"benign (312).png",
+"benign (421).png"
+],
+[
+"benign (316).png",
+"benign (426).png"
+],
+[
+"benign (333).png",
+"malignant (77).png"
+],
+[
+"benign (333).png",
+"malignant (78).png"
+],
+[
+"benign (395).png",
+"benign (411).png"
+],
+[
+"benign (396).png",
+"benign (413).png"
+],
+[
+"benign (399).png",
+"malignant (93).png"
+],
+[
+"benign (400).png",
+"benign (412).png"
+],
+[
+"benign (404).png",
+"benign (415).png"
+],
+[
+"benign (406).png",
+"malignant (94).png"
+],
+[
+"benign (433).png",
+"malignant (145).png"
+],
+[
+"benign (437).png",
+"normal (34).png"
+],
+[
+"malignant (4).png",
+"malignant (5).png"
+],
+[
+"malignant (4).png",
+"malignant (7).png"
+],
+[
+"malignant (4).png",
+"malignant (8).png"
+],
+[
+"malignant (4).png",
+"malignant (9).png"
+],
+[
+"malignant (5).png",
+"malignant (7).png"
+],
+[
+"malignant (5).png",
+"malignant (8).png"
+],
+[
+"malignant (5).png",
+"malignant (9).png"
+],
+[
+"malignant (6).png",
+"malignant (7).png"
+],
+[
+"malignant (6).png",
+"malignant (8).png"
+],
+[
+"malignant (6).png",
+"malignant (9).png"
+],
+[
+"malignant (7).png",
+"malignant (8).png"
+],
+[
+"malignant (7).png",
+"malignant (9).png"
+],
+[
+"malignant (8).png",
+"malignant (9).png"
+],
+[
+"malignant (10).png",
+"malignant (112).png"
+],
+[
+"malignant (11).png",
+"malignant (113).png"
+],
+[
+"malignant (12).png",
+"malignant (110).png"
+],
+[
+"malignant (13).png",
+"malignant (109).png"
+],
+[
+"malignant (14).png",
+"malignant (114).png"
+],
+[
+"malignant (14).png",
+"malignant (123).png"
+],
+[
+"malignant (15).png",
+"malignant (111).png"
+],
+[
+"malignant (17).png",
+"malignant (88).png"
+],
+[
+"malignant (18).png",
+"malignant (116).png"
+],
+[
+"malignant (27).png",
+"malignant (28).png"
+],
+[
+"malignant (34).png",
+"malignant (92).png"
+],
+[
+"malignant (39).png",
+"malignant (42).png"
+],
+[
+"malignant (65).png",
+"malignant (66).png"
+],
+[
+"malignant (77).png",
+"malignant (78).png"
+],
+[
+"malignant (80).png",
+"malignant (81).png"
+],
+[
+"malignant (85).png",
+"malignant (86).png"
+],
+[
+"malignant (95).png",
+"malignant (96).png"
+],
+[
+"malignant (95).png",
+"malignant (97).png"
+],
+[
+"malignant (96).png",
+"malignant (97).png"
+],
+[
+"malignant (98).png",
+"malignant (99).png"
+],
+[
+"malignant (106).png",
+"malignant (107).png"
+],
+[
+"malignant (114).png",
+"malignant (123).png"
+],
+[
+"malignant (118).png",
+"malignant (119).png"
+],
+[
+"malignant (128).png",
+"malignant (129).png"
+],
+[
+"normal (5).png",
+"normal (13).png"
+],
+[
+"normal (19).png",
+"normal (131).png"
+],
+[
+"normal (20).png",
+"normal (132).png"
+],
+[
+"normal (21).png",
+"normal (63).png"
+],
+[
+"normal (21).png",
+"normal (64).png"
+],
+[
+"normal (22).png",
+"normal (125).png"
+],
+[
+"normal (23).png",
+"normal (81).png"
+],
+[
+"normal (24).png",
+"normal (128).png"
+],
+[
+"normal (25).png",
+"normal (122).png"
+],
+[
+"normal (26).png",
+"normal (130).png"
+],
+[
+"normal (27).png",
+"normal (124).png"
+],
+[
+"normal (28).png",
+"normal (126).png"
+],
+[
+"normal (29).png",
+"normal (123).png"
+],
+[
+"normal (30).png",
+"normal (119).png"
+],
+[
+"normal (31).png",
+"normal (121).png"
+],
+[
+"normal (32).png",
+"normal (127).png"
+],
+[
+"normal (33).png",
+"normal (120).png"
+],
+[
+"normal (35).png",
+"normal (129).png"
+],
+[
+"normal (38).png",
+"normal (43).png"
+],
+[
+"normal (38).png",
+"normal (50).png"
+],
+[
+"normal (38).png",
+"normal (53).png"
+],
+[
+"normal (39).png",
+"normal (48).png"
+],
+[
+"normal (39).png",
+"normal (56).png"
+],
+[
+"normal (40).png",
+"normal (46).png"
+],
+[
+"normal (40).png",
+"normal (59).png"
+],
+[
+"normal (41).png",
+"normal (44).png"
+],
+[
+"normal (41).png",
+"normal (47).png"
+],
+[
+"normal (41).png",
+"normal (61).png"
+],
+[
+"normal (42).png",
+"normal (45).png"
+],
+[
+"normal (42).png",
+"normal (49).png"
+],
+[
+"normal (42).png",
+"normal (62).png"
+],
+[
+"normal (43).png",
+"normal (50).png"
+],
+[
+"normal (43).png",
+"normal (53).png"
+],
+[
+"normal (44).png",
+"normal (47).png"
+],
+[
+"normal (44).png",
+"normal (61).png"
+],
+[
+"normal (45).png",
+"normal (49).png"
+],
+[
+"normal (45).png",
+"normal (62).png"
+],
+[
+"normal (46).png",
+"normal (59).png"
+],
+[
+"normal (47).png",
+"normal (61).png"
+],
+[
+"normal (48).png",
+"normal (56).png"
+],
+[
+"normal (49).png",
+"normal (62).png"
+],
+[
+"normal (50).png",
+"normal (53).png"
+],
+[
+"normal (51).png",
+"normal (52).png"
+],
+[
+"normal (51).png",
+"normal (54).png"
+],
+[
+"normal (52).png",
+"normal (54).png"
+],
+[
+"normal (55).png",
+"normal (57).png"
+],
+[
+"normal (55).png",
+"normal (67).png"
+],
+[
+"normal (55).png",
+"normal (68).png"
+],
+[
+"normal (57).png",
+"normal (67).png"
+],
+[
+"normal (57).png",
+"normal (68).png"
+],
+[
+"normal (58).png",
+"normal (60).png"
+],
+[
+"normal (58).png",
+"normal (69).png"
+],
+[
+"normal (60).png",
+"normal (69).png"
+],
+[
+"normal (63).png",
+"normal (64).png"
+],
+[
+"normal (67).png",
+"normal (68).png"
+],
+[
+"normal (97).png",
+"normal (98).png"
+],
+[
+"normal (104).png",
+"normal (107).png"
+]
+],
+"axilla_images": [
+"benign (106).png",
+"benign (166).png",
+"benign (199).png",
+"benign (205).png",
+"benign (207).png",
+"benign (210).png",
+"benign (217).png",
+"benign (218).png",
+"benign (223).png",
+"benign (225).png",
+"benign (228).png",
+"benign (233).png",
+"benign (235).png",
+"benign (236).png",
+"benign (243).png",
+"benign (247).png",
+"benign (248).png",
+"benign (256).png",
+"benign (257).png",
+"benign (262).png",
+"benign (268).png",
+"benign (292).png",
+"benign (293).png",
+"benign (294).png",
+"benign (296).png",
+"benign (298).png",
+"benign (299).png",
+"benign (306).png",
+"malignant (11).png",
+"malignant (13).png",
+"malignant (108).png",
+"malignant (109).png",
+"malignant (110).png",
+"malignant (113).png",
+"malignant (149).png",
+"malignant (200).png",
+"malignant (148).png",
+"malignant (12).png",
+"malignant (180).png",
+"malignant (27).png",
+"malignant (28).png",
+"malignant (61).png",
+"malignant (167).png",
+"normal (2).png",
+"normal (39).png",
+"normal (42).png",
+"normal (45).png",
+"normal (48).png",
+"normal (49).png",
+"normal (56).png",
+"normal (58).png",
+"normal (60).png",
+"normal (62).png",
+"normal (69).png",
+"normal (75).png",
+"normal (83).png",
+"normal (85).png",
+"normal (90).png",
+"normal (91).png",
+"normal (92).png",
+"normal (93).png",
+"normal (94).png",
+"normal (97).png",
+"normal (98).png",
+"normal (100).png",
+"normal (101).png",
+"normal (104).png",
+"normal (107).png",
+"normal (110).png",
+"normal (118).png"
+]
+}

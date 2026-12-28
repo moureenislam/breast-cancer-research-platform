@@ -1,0 +1,11 @@
+\section*{Abstract}
+Deep learning can classify breast ultrasound images, but most systems give no tested explanation, do not say when they are unsure, and are evaluated on data that contain copies of the same picture. This thesis presents an explainable system for normal, benign and malignant breast ultrasound images together with a web platform for research use.
+
+Five models analyse each image: EfficientNet-B0, ResNet50, DenseNet121, the transformer Swin-T, and LesionEvidenceNet, a network that we designed. LesionEvidenceNet outlines the lesion, and its class score is the exact sum of the contributions of the whole image, the presence of a lesion, the inside of the lesion and the tissue around it. The models vote with weights from cross-validation. If any model votes for malignant, the system never shows a plain benign or normal result. If the chance is below 70\%, the result is inconclusive.
+
+We used the public BUSI dataset, kept copies of a picture on one side of the split and checked this against a published list of duplicates. In cross-validation on \res{cvn} development images the weighted vote reached an accuracy of \res{cv.vote.acc}. On 114 test images it reached \res{test.acc} (95\% confidence interval \res{ci.acc}), a macro F1-score of \res{test.f1} and a ROC-AUC of \res{test.auc}. The previous version of our system reached \res{old.acc} on the same images. The result rule marked \res{rule.test.warned} of the malignant test images as malignant or possible malignant; \res{rule.test.hidden} of \res{rule.test.maln} were missed. The highest point of the heatmap was in the lesion in \res{point.vote} of the images, compared with \res{point.center} for a map that always marks the centre.
+
+The platform offers patient records, upload of several images, comparison of an earlier and a later scan, expert review, reports, and a question box with a language model that runs on the same computer. The system was tested on one public dataset and is not a medical device. Validation on data from other hospitals is the most important next step.
+
+\vspace{0.5cm}\textbf{Keywords:} Breast Cancer, Ultrasound, Deep Learning, Explainable Artificial Intelligence, Grad-CAM, Vision Transformer, Ensemble, Lesion Segmentation, Web Platform.
+\pagebreak

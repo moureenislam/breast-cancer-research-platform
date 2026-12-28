@@ -1,0 +1,291 @@
+{
+  "checkpoint_sha256": {
+    "efficientnet_b0": "c43de048a4bc1a28a1c92a54bbe25786ee21dc30c9dae51e55be8f7595451880",
+    "resnet50": "2eb1274396b6f1da04b0a09a960a11be2ae942f073b8cd32c24c552fc2ac384f",
+    "densenet121": "2da458005bbe2c055396ea7603ec613aaadd635f5ced57745763368ef9e6ad4c",
+    "swin_t": "8bf5042cd5f42a4309ebe59768fa28831f02ae9c27c6432a437910c34c928c2f",
+    "lesionnet": "c06ef042eb533cd877ea32a24c84e3b1b3e77228a34b532986be6320ed0d2a94"
+  },
+  "predictions": [
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/benign/benign (360).png",
+      "label": "benign",
+      "predicted_class": "malignant",
+      "votes": 4,
+      "outcome": "malignant",
+      "chance": 0.715226910495502,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.03896845038670653,
+          "benign": 0.16686221687326794,
+          "malignant": 0.7941693327400255
+        },
+        "resnet50": {
+          "normal": 0.03692001110333641,
+          "benign": 0.6479601073784897,
+          "malignant": 0.31511988151817377
+        },
+        "densenet121": {
+          "normal": 0.03206502865017511,
+          "benign": 0.00364483872210166,
+          "malignant": 0.9642901326277232
+        },
+        "swin_t": {
+          "normal": 0.05918137610509931,
+          "benign": 0.38396765835442287,
+          "malignant": 0.5568509655404779
+        },
+        "lesionnet": {
+          "normal": 0.04152245724608731,
+          "benign": 0.013712455940873234,
+          "malignant": 0.9447650868130395
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/benign/benign (392).png",
+      "label": "benign",
+      "predicted_class": "malignant",
+      "votes": 4,
+      "outcome": "malignant",
+      "chance": 0.7846585731310438,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.7677362654446968,
+          "benign": 0.01318109074349727,
+          "malignant": 0.2190826438118061
+        },
+        "resnet50": {
+          "normal": 0.15343610601100616,
+          "benign": 0.016309240766935736,
+          "malignant": 0.8302546532220582
+        },
+        "densenet121": {
+          "normal": 0.06799683611843882,
+          "benign": 0.001248585668322727,
+          "malignant": 0.9307545782132385
+        },
+        "swin_t": {
+          "normal": 0.05569729656871536,
+          "benign": 0.009563545795281502,
+          "malignant": 0.934739157636003
+        },
+        "lesionnet": {
+          "normal": 0.040607951743129304,
+          "benign": 0.0038414868953378883,
+          "malignant": 0.9555505613615328
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (10).png",
+      "label": "normal",
+      "predicted_class": "normal",
+      "votes": 4,
+      "outcome": "possible_malignant",
+      "chance": 0.7333324065773958,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.8495121912059865,
+          "benign": 0.07207121702337746,
+          "malignant": 0.07841659177063594
+        },
+        "resnet50": {
+          "normal": 0.23379490215441126,
+          "benign": 0.20858712159458576,
+          "malignant": 0.557617976251003
+        },
+        "densenet121": {
+          "normal": 0.7376065719111881,
+          "benign": 0.15260567384526963,
+          "malignant": 0.10978775424354241
+        },
+        "swin_t": {
+          "normal": 0.8847621803601062,
+          "benign": 0.030310627618130546,
+          "malignant": 0.0849271920217632
+        },
+        "lesionnet": {
+          "normal": 0.9147007307244376,
+          "benign": 0.014388083456485791,
+          "malignant": 0.07091118581907661
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (126).png",
+      "label": "normal",
+      "predicted_class": "malignant",
+      "votes": 3,
+      "outcome": "possible_malignant",
+      "chance": 0.6152246569020396,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.7872304400407155,
+          "benign": 0.006938946302034049,
+          "malignant": 0.2058306136572504
+        },
+        "resnet50": {
+          "normal": 0.3636482519129585,
+          "benign": 0.2985326917434144,
+          "malignant": 0.33781905634362713
+        },
+        "densenet121": {
+          "normal": 0.0768829609877775,
+          "benign": 0.015339017475739325,
+          "malignant": 0.9077780215364832
+        },
+        "swin_t": {
+          "normal": 0.16574054217583029,
+          "benign": 0.01103093557322646,
+          "malignant": 0.8232285222509431
+        },
+        "lesionnet": {
+          "normal": 0.19543759860493826,
+          "benign": 0.05028518232839289,
+          "malignant": 0.7542772190666689
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (80).png",
+      "label": "normal",
+      "predicted_class": "normal",
+      "votes": 3,
+      "outcome": "inconclusive",
+      "chance": 0.6576184272535619,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.17966506286161787,
+          "benign": 0.81228346153865,
+          "malignant": 0.008051475599732164
+        },
+        "resnet50": {
+          "normal": 0.6691678431398814,
+          "benign": 0.2598988894285492,
+          "malignant": 0.07093326743156936
+        },
+        "densenet121": {
+          "normal": 0.45460694903982657,
+          "benign": 0.5234891247474517,
+          "malignant": 0.021903926212721782
+        },
+        "swin_t": {
+          "normal": 0.9365110991520367,
+          "benign": 0.0501542362228295,
+          "malignant": 0.013334664625133717
+        },
+        "lesionnet": {
+          "normal": 0.9469985904803304,
+          "benign": 0.030312155255907688,
+          "malignant": 0.022689254263762004
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (87).png",
+      "label": "normal",
+      "predicted_class": "normal",
+      "votes": 4,
+      "outcome": "inconclusive",
+      "chance": 0.6474947627347897,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.25305508839847984,
+          "benign": 0.7009089607751332,
+          "malignant": 0.046035950826386896
+        },
+        "resnet50": {
+          "normal": 0.6162952128687929,
+          "benign": 0.348775531985479,
+          "malignant": 0.03492925514572819
+        },
+        "densenet121": {
+          "normal": 0.6555569151665903,
+          "benign": 0.32336687806812575,
+          "malignant": 0.02107620676528392
+        },
+        "swin_t": {
+          "normal": 0.7540119467344469,
+          "benign": 0.237521894138421,
+          "malignant": 0.008466159127132047
+        },
+        "lesionnet": {
+          "normal": 0.8977711801880935,
+          "benign": 0.06774850863124646,
+          "malignant": 0.034480311180660056
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (102).png",
+      "label": "normal",
+      "predicted_class": "normal",
+      "votes": 5,
+      "outcome": "normal",
+      "chance": 0.8521869564029675,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.9047528897659181,
+          "benign": 0.056783855618781784,
+          "malignant": 0.038463254615300126
+        },
+        "resnet50": {
+          "normal": 0.9864456618731998,
+          "benign": 0.005542930732236775,
+          "malignant": 0.00801140739456336
+        },
+        "densenet121": {
+          "normal": 0.47588297665167867,
+          "benign": 0.47214713850246165,
+          "malignant": 0.051969884845859744
+        },
+        "swin_t": {
+          "normal": 0.946928178234027,
+          "benign": 0.042835139334517255,
+          "malignant": 0.010236682431455748
+        },
+        "lesionnet": {
+          "normal": 0.9107744017085178,
+          "benign": 0.054576603292585964,
+          "malignant": 0.03464899499889621
+        }
+      }
+    },
+    {
+      "image": "data/raw/Dataset_BUSI_with_GT/normal/normal (104).png",
+      "label": "normal",
+      "predicted_class": "normal",
+      "votes": 5,
+      "outcome": "normal",
+      "chance": 0.8829381385342517,
+      "models": {
+        "efficientnet_b0": {
+          "normal": 0.5743815802813671,
+          "benign": 0.3669106636900935,
+          "malignant": 0.05870775602853948
+        },
+        "resnet50": {
+          "normal": 0.9398824182584858,
+          "benign": 0.03083947632026695,
+          "malignant": 0.029278105421247116
+        },
+        "densenet121": {
+          "normal": 0.9492426379389771,
+          "benign": 0.04190093786085732,
+          "malignant": 0.00885642420016538
+        },
+        "swin_t": {
+          "normal": 0.9783133159870507,
+          "benign": 0.011624809765157746,
+          "malignant": 0.010061874247791536
+        },
+        "lesionnet": {
+          "normal": 0.9461250242942975,
+          "benign": 0.011904417005245036,
+          "malignant": 0.041970558700457586
+        }
+      }
+    }
+  ]
+}

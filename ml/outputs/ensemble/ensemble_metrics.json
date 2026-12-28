@@ -1,0 +1,323 @@
+{
+  "rule": "class predicted by at least 2 of 3 models; if all disagree, the highest mean probability, flagged as inconclusive",
+  "members": [
+    "efficientnet_b0",
+    "resnet50",
+    "densenet121"
+  ],
+  "classes": [
+    "normal",
+    "benign",
+    "malignant"
+  ],
+  "validation": {
+    "n": 115,
+    "accuracy": 0.8869565217391304,
+    "balanced_accuracy": 0.8871975806451613,
+    "macro_precision": 0.8654526825633383,
+    "macro_recall": 0.8871975806451613,
+    "macro_f1": 0.8754285714285714,
+    "weighted_f1": 0.887672049689441,
+    "macro_roc_auc_ovr": 0.9550677848955088,
+    "macro_specificity": 0.9399798515897587,
+    "malignant_vs_rest": {
+      "sensitivity": 0.8709677419354839,
+      "specificity": 0.9404761904761905,
+      "ppv": 0.84375,
+      "npv": 0.9518072289156626
+    },
+    "ece": 0.1193810019804084,
+    "per_class": {
+      "normal": {
+        "precision": 0.8181818181818182,
+        "recall_sensitivity": 0.9,
+        "specificity": 0.9578947368421052,
+        "f1": 0.8571428571428571,
+        "support": 20,
+        "roc_auc_ovr": 0.9389473684210526
+      },
+      "benign": {
+        "precision": 0.9344262295081968,
+        "recall_sensitivity": 0.890625,
+        "specificity": 0.9215686274509803,
+        "f1": 0.912,
+        "support": 64,
+        "roc_auc_ovr": 0.9485294117647058
+      },
+      "malignant": {
+        "precision": 0.84375,
+        "recall_sensitivity": 0.8709677419354839,
+        "specificity": 0.9404761904761905,
+        "f1": 0.8571428571428571,
+        "support": 31,
+        "roc_auc_ovr": 0.9777265745007682
+      }
+    },
+    "confusion_matrix": [
+      [
+        18,
+        2,
+        0
+      ],
+      [
+        2,
+        57,
+        5
+      ],
+      [
+        2,
+        2,
+        27
+      ]
+    ]
+  },
+  "test": {
+    "n": 114,
+    "accuracy": 0.7807017543859649,
+    "balanced_accuracy": 0.8165991902834008,
+    "macro_precision": 0.7514483714483715,
+    "macro_recall": 0.8165991902834008,
+    "macro_f1": 0.7731892209504151,
+    "weighted_f1": 0.7816526088324989,
+    "macro_roc_auc_ovr": 0.9640626492328116,
+    "macro_specificity": 0.887922186418427,
+    "malignant_vs_rest": {
+      "sensitivity": 0.9,
+      "specificity": 0.8809523809523809,
+      "ppv": 0.7297297297297297,
+      "npv": 0.961038961038961
+    },
+    "ece": 0.12053383991383668,
+    "per_class": {
+      "normal": {
+        "precision": 0.64,
+        "recall_sensitivity": 0.8421052631578947,
+        "specificity": 0.9052631578947369,
+        "f1": 0.7272727272727273,
+        "support": 19,
+        "roc_auc_ovr": 0.982825484764543
+      },
+      "benign": {
+        "precision": 0.8846153846153846,
+        "recall_sensitivity": 0.7076923076923077,
+        "specificity": 0.8775510204081632,
+        "f1": 0.7863247863247863,
+        "support": 65,
+        "roc_auc_ovr": 0.9359497645211932
+      },
+      "malignant": {
+        "precision": 0.7297297297297297,
+        "recall_sensitivity": 0.9,
+        "specificity": 0.8809523809523809,
+        "f1": 0.8059701492537313,
+        "support": 30,
+        "roc_auc_ovr": 0.9734126984126985
+      }
+    },
+    "confusion_matrix": [
+      [
+        16,
+        3,
+        0
+      ],
+      [
+        9,
+        46,
+        10
+      ],
+      [
+        0,
+        3,
+        27
+      ]
+    ]
+  },
+  "test_ci95": {
+    "accuracy": [
+      0.7017543859649122,
+      0.8508771929824561
+    ],
+    "macro_f1": [
+      0.6836449438074825,
+      0.848395902179089
+    ],
+    "macro_roc_auc_ovr": [
+      0.9366184480187099,
+      0.9842402757935079
+    ],
+    "malignant_sensitivity": [
+      0.7777777777777778,
+      1.0
+    ]
+  },
+  "agreement": {
+    "all_three": {
+      "n": 79,
+      "correct": 74,
+      "accuracy": 0.9367088607594937
+    },
+    "two_of_three": {
+      "n": 31,
+      "correct": 15,
+      "accuracy": 0.4838709677419355
+    },
+    "no_majority": {
+      "n": 4,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  },
+  "low_confidence": {
+    "threshold": 0.6,
+    "flagged": {
+      "n": 32,
+      "correct": 14,
+      "accuracy": 0.4375
+    },
+    "not_flagged": {
+      "n": 82,
+      "correct": 75,
+      "accuracy": 0.9146341463414634
+    }
+  },
+  "minority_malignant_warning": {
+    "meaning": "result is not malignant but one model says malignant",
+    "shown": 12,
+    "missed_malignant": 3,
+    "missed_malignant_with_warning": 3
+  },
+  "heatmap_methods": {
+    "efficientnet_b0": {
+      "split": "val",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 95,
+          "pointing_game": 0.8,
+          "energy_inside": 0.30586833286246184,
+          "iou": 0.32999739462876093
+        },
+        "gradcam++": {
+          "n": 95,
+          "pointing_game": 0.8210526315789474,
+          "energy_inside": 0.3080656029284,
+          "iou": 0.33744794016566615
+        }
+      },
+      "selected_method": "gradcam++"
+    },
+    "resnet50": {
+      "split": "val",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 95,
+          "pointing_game": 0.4842105263157895,
+          "energy_inside": 0.2697522613608989,
+          "iou": 0.1681925782822359
+        },
+        "gradcam++": {
+          "n": 95,
+          "pointing_game": 0.5578947368421052,
+          "energy_inside": 0.24803931725848663,
+          "iou": 0.18637276228160737
+        }
+      },
+      "selected_method": "gradcam++"
+    },
+    "densenet121": {
+      "split": "val",
+      "rule": "highest pointing game, then energy inside the lesion",
+      "scores": {
+        "gradcam": {
+          "n": 95,
+          "pointing_game": 0.6210526315789474,
+          "energy_inside": 0.1848711508301724,
+          "iou": 0.22385630951484717
+        },
+        "gradcam++": {
+          "n": 95,
+          "pointing_game": 0.6210526315789474,
+          "energy_inside": 0.17340528921861398,
+          "iou": 0.22881948040613256
+        }
+      },
+      "selected_method": "gradcam"
+    }
+  },
+  "heatmaps": {
+    "localisation_test_lesion_images": {
+      "ensemble": {
+        "n": 95,
+        "pointing_game": 0.7789473684210526,
+        "energy_inside": 0.25414262424272144,
+        "iou": 0.3234049032894061
+      },
+      "center": {
+        "n": 95,
+        "pointing_game": 0.43157894736842106,
+        "energy_inside": 0.17711338910655391,
+        "iou": 0.1987597990194561
+      }
+    },
+    "blur_test": {
+      "n": 114,
+      "highlight_level": 0.5,
+      "blur_radius_px": 16,
+      "mean_drop_highlighted": 0.30203306674957275,
+      "mean_drop_same_shape_elsewhere": 0.08778529614210129,
+      "difference_ci95": [
+        0.1775091290473938,
+        0.2499765008687973
+      ],
+      "images_where_highlighted_matters_more": 0.8421052631578947
+    }
+  },
+  "references": {
+    "images": 426,
+    "class_counts": {
+      "normal": 70,
+      "benign": 225,
+      "malignant": 131
+    },
+    "source_split": "train",
+    "test": {
+      "n": 114,
+      "nearest_has_same_class": 0.868421052631579,
+      "top5_same_class_share": 0.8315789473684211,
+      "chance_level_top5": 0.40945968206902233
+    }
+  },
+  "familiarity": {
+    "threshold": 0.5325816916052826,
+    "rule": "2nd percentile of validation nearest-reference similarity",
+    "test_images_flagged": 3,
+    "test_images": 114,
+    "unrelated_images": {
+      "photo 1": {
+        "similarity": 0.38371526281155466,
+        "flagged": true
+      },
+      "photo 2": {
+        "similarity": 0.4331142143835294,
+        "flagged": true
+      },
+      "random noise": {
+        "similarity": 0.2016103518934765,
+        "flagged": true
+      },
+      "plain grey": {
+        "similarity": 0.3218272397201223,
+        "flagged": true
+      },
+      "text-like page": {
+        "similarity": 0.22217493345800984,
+        "flagged": true
+      }
+    }
+  },
+  "latency_cpu": {
+    "parallel_ms_mean": 136.81995004881173,
+    "one_after_another_ms_mean": 195.16712503973395
+  }
+}

@@ -1,0 +1,25 @@
+\section{Summary of Findings}
+This thesis set out to classify breast ultrasound images, to explain every result, to say when a result is not reliable, and to make this usable in a web platform.
+
+Four pretrained networks and our own LesionEvidenceNet were trained on the public BUSI dataset, with copies of a picture kept on one side of the split. The weighted vote of the five models reached an accuracy of \res{cv.vote.acc} in cross-validation and \res{test.acc} on the test images, with an F1-score of \res{test.f1} and a ROC-AUC of \res{test.auc}. The previous version reached \res{old.acc} on the same images.
+
+The result rule marked \res{rule.test.warned} of the malignant test images as malignant or possible malignant. \res{rule.test.hidden} of \res{rule.test.maln} were missed because all models agreed on benign. The explanations were measured and not only shown: heatmaps point to the lesion in \res{point.vote} of the images, and blurring the marked area lowers the chance far more than blurring another area.
+
+\section{Contributions to the Field}
+\begin{itemize}[leftmargin=1.6em]
+\item LesionEvidenceNet shows that the class score of a breast ultrasound network can be an exact sum of the whole image, the presence of a lesion, its inside and its surroundings, without a measurable loss of accuracy compared with its backbone.
+\item The result rule gives a possible malignant finding its own status, and we report its benefit and its cost in false warnings.
+\item The evaluation removes duplicates across the split, checks this against a published list, and reports the results also per lesion.
+\item The platform connects the evaluated models with records, comparison of scans, expert review, reports and questions, and refuses to run a model file that was not evaluated.
+\end{itemize}
+
+\section{Recommendations for Future Work}
+\begin{enumerate}[leftmargin=2em]
+\item \textbf{External validation.} Test the unchanged system on breast ultrasound images from other hospitals and machines, if possible from Bangladesh.
+\item \textbf{Review by radiologists.} Ask radiologists to judge results, outlines and explanations, and to approve or change the result rule and its limit.
+\item \textbf{More and better data.} Use images with patient numbers and biopsy results, so that patients can be separated completely.
+\item \textbf{Fewer missed cancers.} Study the malignant images that all models call benign, and train models that make different mistakes.
+\item \textbf{Clinical descriptions.} Add BI-RADS terms as training information, so that the system can also describe shape and margin.
+\item \textbf{Real follow-up data.} Test the comparison page with repeated scans of the same patients.
+\item \textbf{Safe operation.} Before any use outside research, a security review, encrypted connections, backups, ethical approval and the rules for medical devices are required.
+\end{enumerate}
