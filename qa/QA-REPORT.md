@@ -13,7 +13,7 @@ All functional tests pass. The software is ready for a demonstration. It is **no
 
 | Check | Result |
 |---|---|
-| Backend tests | **Pass**: 62 of 62 |
+| Backend tests | **Pass**: 64 of 64 |
 | Website reproduces the evaluated models, votes and statuses | **Pass** |
 | Browser test, with and without the language model | **Pass**: 31 of 31 checks each |
 | Upgrade of a version 2 database | **Pass** on a test copy and on the live database; records kept |
@@ -99,6 +99,7 @@ another fold (17) are not scored in cross-validation. BUSI has no patient number
 | 3 | PDF report | Time of the expert opinion was in UTC without a label | Server local time, labelled |
 | 4 | PDF report | Rows of the evidence table in random order | Fixed order |
 | 5 | Result page | Bars of the evidence table were not in line with the numbers | Layout corrected |
+| 7 | Question box | Ollama treated our fine-tuned model as a "thinking" model and hid part of its answers; some answers named wrong votes | Thinking is switched off; every answer is compared with the saved result and replaced by the saved facts if it does not match |
 | 6 | Question box | The first language model showed its internal thinking text | Replaced by Gemma 3 (4B); such text is removed |
 | 7 | Browser test | Expected number of results depended on the example images | Example images are chosen by their known status |
 

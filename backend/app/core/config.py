@@ -16,7 +16,8 @@ class Settings(BaseSettings):
     max_upload_size: int = 10 * 1024 * 1024
     model_path: str = ""
     ollama_url: str = "http://127.0.0.1:11434"  # local language model for the question box
-    assistant_model: str = "gemma3:4b"
+    assistant_model: str = "breast-ai-assistant"  # fine-tuned in this project, see ml/llm
+    assistant_fallback: str = "gemma3:4b"  # used if the first model is not installed
     assistant_timeout: int = 60
     frontend_origins: str = "http://127.0.0.1:5173,http://localhost:5173"
 

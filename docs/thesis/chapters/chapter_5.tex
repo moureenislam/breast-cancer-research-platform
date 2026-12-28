@@ -110,7 +110,11 @@ The platform shows the parts of Equation~\ref{eq:additive} as a table and as a s
 The features of all models form a fingerprint of the image. The platform compares it with the fingerprints of the development images and shows the most similar images of each class with the expert outline. If even the nearest image is less similar than 98\% of the development images are to their nearest neighbour, the user is warned that the image looks unfamiliar.
 
 \subsection{Text and Questions}
-A text in plain language is built only from measured numbers. A question box lets the user ask, for example, why a result was given or whether it can be wrong. The answer is created by retrieval-augmented generation \cite{rag}: the saved result and the best matching sections of the project notes, found with the BM25 method \cite{bm25}, are given to a small language model (Gemma~3 with 4 billion parameters) that runs on the same computer. The model must use only these facts and must not diagnose, describe the lesion or advise a treatment. If the language model is not available, the matching notes are shown directly.
+A text in plain language is built only from measured numbers. A question box lets the user ask, for example, why a result was given or whether it can be wrong. The answer is created by retrieval-augmented generation \cite{rag}: the saved result and the best matching sections of the project notes, found with the BM25 method \cite{bm25}, are given to a small language model that runs on the same computer. The model must use only these facts and must not diagnose, describe the lesion or advise a treatment. If the language model is not available, the matching notes are shown directly.
+
+\textbf{Our fine-tuned model.} We did not build a language model from zero. We fine-tuned the open model Qwen3 with 1.7 billion parameters by low-rank adaptation (LoRA), which trains only a small number of added values (17.4 million). The training used 3,078 questions with answers from templates that we wrote for 28 kinds of questions, including requests that must be refused. The templates were filled with results from the cross-validation predictions, so no patient data and no test image was used.
+
+\textbf{Check of every answer.} Before an answer is shown, a program compares its numbers and its statements about the votes with the saved result and looks for reassuring or advising sentences. If something does not match, the saved facts are shown instead of the answer.
 
 \section{Implementation}
 \subsection{Database}

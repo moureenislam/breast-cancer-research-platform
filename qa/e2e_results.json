@@ -17,7 +17,7 @@
   {
     "step": "Create three de-identified patients",
     "result": "PASS",
-    "detail": "1.4s"
+    "detail": "1.5s"
   },
   {
     "step": "Duplicate patient code is rejected",
@@ -32,27 +32,27 @@
   {
     "step": "Upload + analyse a malignant test image (BC-101)",
     "result": "PASS",
-    "detail": "2.0s"
+    "detail": "1.5s"
   },
   {
     "step": "Upload + analyse a benign test image (BC-102)",
     "result": "PASS",
-    "detail": "2.2s"
+    "detail": "2.0s"
   },
   {
     "step": "Upload + analyse a normal test image (BC-103)",
     "result": "PASS",
-    "detail": "2.2s"
+    "detail": "2.0s"
   },
   {
     "step": "Several images at once, with scan date and breast side",
     "result": "PASS",
-    "detail": "2.9s"
+    "detail": "2.8s"
   },
   {
     "step": "One status everywhere: possible malignant is never shown as harmless",
     "result": "PASS",
-    "detail": "1.0s"
+    "detail": "0.7s"
   },
   {
     "step": "Compare two scans of one patient",
@@ -62,12 +62,12 @@
   {
     "step": "Expert opinion is saved and does not change the AI result",
     "result": "PASS",
-    "detail": "0.3s"
+    "detail": "0.2s"
   },
   {
     "step": "Question box answers from the saved result",
     "result": "PASS",
-    "detail": "2.4s"
+    "detail": "4.9s"
   },
   {
     "step": "Heatmap views switch between the vote, the important area and each model",
@@ -77,17 +77,17 @@
   {
     "step": "Reference library: switch class and load more images",
     "result": "PASS",
-    "detail": "1.2s"
+    "detail": "0.9s"
   },
   {
     "step": "Generate and download the PDF report",
     "result": "PASS",
-    "detail": "0.8s"
+    "detail": "0.5s"
   },
   {
     "step": "PDF reference upload is stored but not analysed",
     "result": "PASS",
-    "detail": "1.8s"
+    "detail": "1.9s"
   },
   {
     "step": "Patient profile shows studies, predictions and report; re-analyse works",
@@ -102,7 +102,7 @@
   {
     "step": "Prediction history lists analyses and filters by patient code",
     "result": "PASS",
-    "detail": "0.7s"
+    "detail": "0.6s"
   },
   {
     "step": "Reports page lists the generated report",
@@ -117,12 +117,12 @@
   {
     "step": "Profile page: name change persists",
     "result": "PASS",
-    "detail": "0.6s"
+    "detail": "0.7s"
   },
   {
     "step": "Admin: user management and audit log",
     "result": "PASS",
-    "detail": "1.0s"
+    "detail": "0.9s"
   },
   {
     "step": "Delete a patient (confirmation dialog) removes it from the list",
@@ -137,7 +137,7 @@
   {
     "step": "API docs and health endpoint respond",
     "result": "PASS",
-    "detail": "1.5s"
+    "detail": "1.1s"
   },
   {
     "step": "Responsive layout: landing and login usable at 390 px width",

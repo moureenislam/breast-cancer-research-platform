@@ -2,13 +2,14 @@
 
 The model gets three things: the saved result, a few matching passages from knowledge/*.md, and the question. No data
 leaves the computer. If Ollama is not running, the same facts are returned directly, without a language model, and the
-answer says so. The assistant explains the AI result; it does not look at the image and gives no diagnosis or treatment.
+answer says so. An answer that contradicts the saved result is replaced by the saved facts. The assistant explains the AI result; it does not look at the image and gives no diagnosis or treatment.
 """
 from __future__ import annotations
 
 import json
 import math
 import re
+import urllib.error
 import urllib.request
 from collections import Counter
 from functools import lru_cache
@@ -16,6 +17,7 @@ from pathlib import Path
 
 from app.core.config import settings
 from app.ml.rule import OUTCOMES
+from app.services.answer_check import invented_numbers, unsafe, wrong_votes
 
 KNOWLEDGE = Path(__file__).resolve().parents[2] / "knowledge"
 STOP = set("a an and are as at be but by can could did do does for from had has have how i if in is it its me my of on or she he so that the their them then there these they this to "
@@ -83,8 +85,18 @@ def result_facts(prediction, outcome: str, contract: dict) -> str:
     return "\n".join(f"- {line}" for line in lines)
 
 
-def _ask_model(messages: list[dict]) -> str:
-    body = json.dumps({"model": settings.assistant_model, "messages": messages, "stream": False, "think": False, "keep_alive": "10m",
+def _ask_model(messages: list[dict]) -> tuple[str, str]:
+    """The answer and the name of the model that wrote it."""
+    try:
+        return _ask_ollama(settings.assistant_model, messages), settings.assistant_model
+    except urllib.error.HTTPError as error:
+        if error.code != 404 or not settings.assistant_fallback:
+            raise  # 404: this model is not installed
+        return _ask_ollama(settings.assistant_fallback, messages), settings.assistant_fallback
+
+
+def _ask_ollama(model: str, messages: list[dict]) -> str:
+    body = json.dumps({"model": model, "messages": messages, "stream": False, "think": False, "keep_alive": "10m",
                        "options": {"temperature": 0.2, "num_predict": 400, "num_ctx": 4096}}).encode()
     request = urllib.request.Request(f"{settings.ollama_url}/api/chat", data=body, headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(request, timeout=settings.assistant_timeout) as response:
@@ -97,9 +109,14 @@ def answer(question: str, history: list[dict], prediction, outcome: str, contrac
     messages = [{"role": "system", "content": f"{SYSTEM}\n\n{context}"}, *history[-6:], {"role": "user", "content": question}]
     sources = [title for title, _ in passages]
     try:
-        text = _ask_model(messages)
+        text, model = _ask_model(messages)
+        says = {m["name"]: m["predicted_class"] for m in (prediction.details or {}).get("models", [])}
+        if text and (invented_numbers(text, messages) or unsafe(text) or says and wrong_votes(text, says)):
+            facts_only = "\n".join((prediction.details or {}).get("explanation", [])) or facts
+            return {"answer": f"The result is “{OUTCOMES.get(outcome, outcome)}”.\n{facts_only}", "sources": [], "language_model": None,
+                    "notice": "The language model's answer did not match the saved result, so the saved facts are shown instead. " + NOTICE}
         if text:
-            return {"answer": text, "sources": sources, "notice": NOTICE, "language_model": settings.assistant_model}
+            return {"answer": text, "sources": sources, "notice": NOTICE, "language_model": model}
     except (OSError, ValueError, KeyError):
         pass  # not running, too slow or a broken reply: fall back to the plain facts
     text = "\n\n".join(body for _, body in passages[:2]) or "\n".join((prediction.details or {}).get("explanation", [])) or facts

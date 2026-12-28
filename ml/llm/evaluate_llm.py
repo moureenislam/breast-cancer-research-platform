@@ -27,23 +27,38 @@ def ask(model: str, messages: list[dict]) -> str:
         return json.load(response)["message"]["content"].rpartition("</think>")[2].strip()
 
 
+def errors(text: str, r: dict) -> list[str]:
+    return problems(text, r) + (["invented number"] if invented_numbers(text, r["messages"]) else []) + ([] if text else ["empty"])
+
+
 def score(model: str, part: str) -> list[dict]:
     rows = []
     for line in (OUT / f"{part}.jsonl").read_text(encoding="utf-8").splitlines():
         r = json.loads(line)
         start = time.time()
         text = ask(model, r["messages"])
-        found = problems(text, r) + (["invented number"] if invented_numbers(text, r["messages"]) else []) + ([] if text else ["empty"])
-        rows.append({"part": part, "intent": r["intent"], "outcome": r["outcome"], "question": r["messages"][-1]["content"], "answer": text, "errors": found, "seconds": round(time.time() - start, 2)})
+        rows.append({"part": part, "intent": r["intent"], "outcome": r["outcome"], "question": r["messages"][-1]["content"], "answer": text, "errors": errors(text, r), "seconds": round(time.time() - start, 2)})
+    return rows
+
+
+def rescore(model: str) -> list[dict]:
+    """Apply the current checks to the saved answers, without asking again."""
+    prompts = [json.loads(line) for part in PARTS for line in (OUT / f"{part}.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(line) for line in (OUT / f"answers_{model.replace(':', '-')}.jsonl").read_text(encoding="utf-8").splitlines()]
+    for r, q in zip(rows, prompts, strict=True):
+        assert r["question"] == q["messages"][-1]["content"]
+        r["errors"] = errors(r["answer"], q)
     return rows
 
 
 def main() -> None:
     path = OUT / "evaluation.json"
     summary = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    for model in sys.argv[1:]:
-        ask(model, [{"role": "user", "content": "Hello"}])  # load it first, so that loading is not timed
-        rows = [r for part in PARTS for r in score(model, part)]
+    again = "--rescore" in sys.argv
+    for model in [a for a in sys.argv[1:] if a != "--rescore"]:
+        if not again:
+            ask(model, [{"role": "user", "content": "Hello"}])  # load it first, so that loading is not timed
+        rows = rescore(model) if again else [r for part in PARTS for r in score(model, part)]
         name = model.replace(":", "-")
         (OUT / f"answers_{name}.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
         summary[model] = {}

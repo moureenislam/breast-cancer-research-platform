@@ -179,7 +179,7 @@ class AssistantTests(unittest.TestCase):
             return assistant.answer(question, [], self.prediction, "possible_malignant", self.contract), model
 
     def test_the_language_model_gets_the_saved_result_and_the_rules(self):
-        out, model = self.ask(return_value="Because one model said malignant.")
+        out, model = self.ask(return_value=("Because one model said malignant.", "ours"))
         system = model.call_args.args[0][0]["content"]
         self.assertIn("Final result: Inconclusive – possible malignant", system)
         self.assertIn("M4 says malignant", system)
@@ -198,7 +198,24 @@ class AssistantTests(unittest.TestCase):
         reply = json.dumps({"message": {"content": "Let me think...</think>\n\nThe answer."}}).encode()
         with patch.object(assistant.urllib.request, "urlopen") as opened:
             opened.return_value.__enter__.return_value.read.return_value = reply
-            self.assertEqual(assistant._ask_model([]), "The answer.")
+            self.assertEqual(assistant._ask_model([])[0], "The answer.")
+
+    def test_an_answer_that_contradicts_the_result_is_not_shown(self):
+        for wrong in ("No model chose malignant.", "The average chance of malignant is 97.3%.", "All 5 models chose benign.", "You are healthy.", "This is harmless."):
+            out, _ = self.ask(return_value=(wrong, "ours"))
+            self.assertNotIn(wrong, out["answer"])
+            self.assertIn("possible malignant", out["answer"])
+            self.assertIn("did not match", out["notice"])
+        for right in ("4 of 5 models chose benign. An expert should review the image.", "I cannot say that this is harmless."):
+            self.assertEqual(self.ask(return_value=(right, "ours"))[0]["answer"], right)
+
+    def test_the_second_language_model_is_used_only_if_the_first_is_not_installed(self):
+        missing = assistant.urllib.error.HTTPError("", 404, "", None, None)
+        with patch.object(assistant, "_ask_ollama", side_effect=[missing, "Hello"]):
+            self.assertEqual(assistant._ask_model([]), ("Hello", assistant.settings.assistant_fallback))
+        with patch.object(assistant, "_ask_ollama", side_effect=TimeoutError) as asked:
+            self.assertRaises(TimeoutError, assistant._ask_model, [])
+            self.assertEqual(asked.call_count, 1)
 
     def test_retrieval_finds_the_right_note(self):
         with tempfile.TemporaryDirectory() as folder:

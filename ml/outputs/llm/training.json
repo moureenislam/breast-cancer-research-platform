@@ -13,72 +13,84 @@
   "warmup": 0.05,
   "seed": 42
  },
- "training_examples": 2394,
- "validation_examples": 126,
+ "training_examples": 3078,
+ "validation_examples": 162,
  "trainable_values": 17432576,
- "minutes": 20.1,
+ "minutes": 25.7,
  "log": [
   {
    "step": 0,
-   "validation_loss": 5.543458320200443
+   "validation_loss": 5.387174007369251
   },
   {
    "step": 25,
-   "training_loss": 2.616924905180931
+   "training_loss": 2.8396694737672807
   },
   {
    "step": 50,
-   "training_loss": 0.7348082394897938
+   "training_loss": 0.8150329230725766
   },
   {
    "step": 75,
-   "training_loss": 0.2778801874816418
+   "training_loss": 0.3337502283602953
   },
   {
    "step": 100,
-   "training_loss": 0.10934692435897887
+   "training_loss": 0.1380892557092011
   },
   {
    "step": 125,
-   "training_loss": 0.07966913256794214
+   "training_loss": 0.07294134424999356
   },
   {
    "step": 150,
-   "training_loss": 0.051913847123752487
-  },
-  {
-   "step": 150,
-   "epoch": 1,
-   "validation_loss": 0.058561602199915797
+   "training_loss": 0.06631333870813251
   },
   {
    "step": 175,
-   "training_loss": 0.03728659947984852
+   "training_loss": 0.06010802728589624
+  },
+  {
+   "step": 193,
+   "epoch": 1,
+   "validation_loss": 0.04368076861904162
   },
   {
    "step": 200,
-   "training_loss": 0.02994716599350795
+   "training_loss": 0.038622453110292554
   },
   {
    "step": 225,
-   "training_loss": 0.028055179198272526
+   "training_loss": 0.03335997947026044
   },
   {
    "step": 250,
-   "training_loss": 0.0325985267793294
+   "training_loss": 0.028019845612579957
   },
   {
    "step": 275,
-   "training_loss": 0.033202202417887745
+   "training_loss": 0.02918909247382544
   },
   {
    "step": 300,
-   "training_loss": 0.029139954119337477
+   "training_loss": 0.02505146431387402
   },
   {
-   "step": 300,
+   "step": 325,
+   "training_loss": 0.026792304329574107
+  },
+  {
+   "step": 350,
+   "training_loss": 0.024069709028117357
+  },
+  {
+   "step": 375,
+   "training_loss": 0.025483530089841226
+  },
+  {
+   "step": 386,
    "epoch": 2,
-   "validation_loss": 0.041446190887654666
+   "validation_loss": 0.028576595177050544
   }
  ]
 }

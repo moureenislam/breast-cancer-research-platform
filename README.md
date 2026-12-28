@@ -24,7 +24,8 @@ creates PDF reports. It is a research tool, not a diagnostic device, and must no
 * **Explanations.** Each model's vote and chances, a combined heatmap, a blur test that checks if the marked area mattered,
   the lesion outline, similar labelled reference images, and reasons in plain language.
 * **Questions.** A question box answers "why", "why not" and "could it be wrong" from the saved result and the project notes in
-  `backend/knowledge/`. It uses a small language model on the same computer (Ollama, optional). Without it, the matching notes are shown.
+  `backend/knowledge/`. It uses a small language model that we fine-tuned for this task (Qwen3-1.7B base, see `ml/llm/README.md`)
+  and that runs on the same computer (Ollama, optional). Every answer is compared with the saved result before it is shown. Without the model, the matching notes are shown.
 * **Follow-up.** Compare two scans of one patient side by side, with the change in result, chances and outlined area.
 * **Expert review.** A reviewer records an opinion next to the AI result. The dashboard lists malignant and unclear cases first.
 * **Records.** Sign-in with revocable tokens, researcher and admin roles, patients, scan dates, history, CSV export, PDF reports,

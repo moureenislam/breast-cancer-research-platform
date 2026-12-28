@@ -32,6 +32,8 @@ Training needs an NVIDIA graphics card (about 12 GB of memory). The last two ste
 Models: `efficientnet_b0`, `resnet50`, `densenet121`, `swin_t`, `lesionnet`. `convnext_tiny` is the plain backbone of
 LesionEvidenceNet and is trained only for comparison (step 4).
 
+The language model of the question box is trained separately, see [llm/README.md](llm/README.md).
+
 ## Method in brief
 
 * **Copies.** BUSI contains many copies of the same picture. Copies stay on one side of the split, copies with different labels

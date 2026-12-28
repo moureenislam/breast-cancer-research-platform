@@ -241,14 +241,19 @@ Then open http://127.0.0.1:5173.
 
 ## Optional: language model for the question box
 
-The question box on the result page works without this: it then shows the matching project notes. For written answers, install a small language model that runs only on your PC (about 3.3 GB to download, 8 GB of memory recommended):
+The question box on the result page works without this: it then shows the matching project notes. For written answers, install a small language model that runs only on your PC (about 1.8 GB to download, 8 GB of memory recommended). It was fine-tuned in this project:
 
 1. Install Ollama from https://ollama.com/download.
-2. Run this in PowerShell, then ask a question on a result page:
+2. Download `breast-ai-assistant.gguf` from the GitHub *Releases* page (version 3.1.0) into your Downloads folder.
+3. Run this in a new PowerShell window in the project folder, then ask a question on a result page:
 
 ```powershell
-ollama pull gemma3:4b
+Move-Item "$HOME\Downloads\breast-ai-assistant.gguf" ml\llm\
+cd ml\llm
+ollama create breast-ai-assistant -f Modelfile
 ```
+
+Without this file you can use a general model instead: `ollama pull gemma3:4b`. The website finds it by itself. In our tests it made more mistakes.
 
 It can make mistakes. Ask in English for the best answers.
 

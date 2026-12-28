@@ -135,8 +135,27 @@ Published results on BUSI are often higher, for example 94.27\% for a combinatio
 \caption{Examples from the test images with the expert outline (yellow), the heatmap and the outline by LesionEvidenceNet (blue).}\label{fig:examples}
 \end{figure}
 
+\subsection{Language Model}
+Table~\ref{tab:llm} compares our fine-tuned model with the same model before training and with Gemma~3 (4 billion parameters), which an earlier version of the platform used. A program counted clear errors: numbers that are not in the saved result, wrong votes, missing refusals, unsafe sentences and missing key facts.
+
+\begin{table}[htbp]\centering\small
+\caption{Answers of the language models without an error found by the automatic checks.}
+\label{tab:llm}
+\begin{tabular}{lccc}
+\toprule
+Questions & Our model & Qwen3 1.7B, untrained & Gemma~3 4B \\
+\midrule
+Final test, unseen & 65 of 70 & 57 of 70 & 56 of 70 \\
+Difficult questions & 39 of 40 & 28 of 40 & 27 of 40 \\
+Other wordings & 162 of 168 & 136 of 168 & 124 of 168 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The numbers favour our model, because we wrote the questions, the training answers and the checks. We had also read the answers of a first training to the questions in the last two rows and improved the examples; only the final test was unseen. Reading the 70 final answers by hand showed further weak answers that the program did not find, for example votes when the question was about reference images. In 3 of all 278 answers our model made a wrong statement about the votes. The platform now finds such answers and replaces them. No physician has checked the examples or the answers.
+
 \subsection{Tests of the Platform}
-The web server gives the same votes and chances as the evaluation program; an automated test checks this. All 62 server tests and all 31 browser checks passed. The five models with their heatmaps need about \res{ms} seconds for one image on a desktop processor (Intel Core i7-14700). A complete request, with the blur test and storage, took about 0.7 seconds.
+The web server gives the same votes and chances as the evaluation program; an automated test checks this. All 64 server tests and all 31 browser checks passed. The five models with their heatmaps need about \res{ms} seconds for one image on a desktop processor (Intel Core i7-14700). A complete request, with the blur test and storage, took about 0.7 seconds.
 
 \section{Discussions}
 \textbf{Answers to the research questions.}
@@ -156,5 +175,5 @@ The web server gives the same votes and chances as the evaluation program; an au
 \item BUSI has no patient numbers. Different views of one patient may still be on both sides of the split.
 \item When all models make the same mistake, the rule cannot warn.
 \item Some images contain measuring marks or text that a model could learn. Seventy images of the dataset show the axilla instead of the breast \cite{busiletter}; \res{axilla} of them are in our test set.
-\item The answers of the language model were tried with a small set of difficult questions only. It can make mistakes.
+\item The language model was tested with questions that we wrote ourselves, and no physician checked its answers. It can make mistakes, and it asks for English when a question is written in Bangla.
 \end{itemize}
