@@ -65,7 +65,11 @@ cd frontend; npm install; npm run dev                 # app on http://127.0.0.1:
 Promote the first administrator after registering it:
 `UPDATE users SET role = 'admin' WHERE email = 'you@example.org';`
 
-The trained models are already in `backend/model/`. To reproduce them, download the BUSI dataset and follow `ml/README.md`.
+**From GitHub:** the trained models and the reference images are too large for the repository. Download `models-and-reference.zip` from the
+*Releases* page and extract it into the project folder, so that the files land in `backend/model/` and `backend/reference/`. Without them the
+website opens, but cannot analyse images. (The project zip that the group shares already contains them.)
+
+The trained models belong in `backend/model/`. To reproduce them, download the BUSI dataset and follow `ml/README.md`.
 
 ## API overview
 
